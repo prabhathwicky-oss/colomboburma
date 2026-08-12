@@ -1,0 +1,1906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="pageTitle">Colombo Burma Tour Calculator for Myanmar</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f7f6; margin: 0; padding: 20px; user-select: none; -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; }
+        input, select, textarea { user-select: text; -webkit-user-select: text; -moz-user-select: text; -ms-user-select: text; }
+        @media print { body, .container, * { user-select: text !important; -webkit-user-select: text !important; } }
+        .container { max-width: 900px; margin: 0 auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .top-bar { display: flex; justify-content: flex-end; margin-bottom: 15px; }
+        .top-bar select { width: 180px; padding: 6px; font-weight: bold; }
+        h2 { text-align: center; color: #2c3e50; margin-bottom: 5px; }
+        .subtitle { text-align: center; color: #7f8c8d; font-size: 14px; margin-bottom: 25px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; font-weight: bold; margin-bottom: 5px; color: #34495e; }
+        input, select { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; font-size: 14px; }
+        .row { display: flex; gap: 15px; }
+        .row .form-group { flex: 1; }
+        button { background-color: #27ae60; color: white; border: none; padding: 12px; width: 100%; font-size: 16px; font-weight: bold; border-radius: 5px; cursor: pointer; margin-top: 15px; }
+        button:hover { background-color: #219653; }
+        .result-box { margin-top: 25px; background: #e8f8f5; border: 1px solid #a3e4d7; padding: 20px; border-radius: 5px; display: none; }
+        .result-box h3 { margin-top: 0; color: #117a65; }
+        .result-item { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 15px; }
+        .breakdown-section { margin-top: 15px; background: #fdfefe; border: 1px solid #d1f2eb; padding: 12px; border-radius: 5px; font-size: 14px; color: #2c3e50; }
+        .breakdown-section h4 { margin: 0 0 8px 0; color: #117a65; font-size: 14px; border-bottom: 1px solid #a3e4d7; padding-bottom: 4px; }
+        .warning-box { background: #fdebd0; border-left: 4px solid #e67e22; padding: 10px; margin-top: 15px; font-size: 13px; color: #78281f; }
+        .success-box { background: #eafaf1; border-left: 4px solid #27ae60; padding: 10px; margin-top: 15px; font-size: 13px; color: #145a32; }
+        .rules-reminder { background: #fdfefe; border-left: 4px solid #2980b9; padding: 10px; margin-top: 15px; font-size: 13px; color: #2c3e50; }
+        .notes { font-size: 12px; color: #7f8c8d; margin-top: 15px; border-top: 1px solid #ddd; padding-top: 10px; }
+        .day-container { background: #f9f9f9; padding: 12px; border-radius: 5px; border: 1px solid #ddd; margin-bottom: 12px; }
+        .day-header { display: flex; gap: 10px; align-items: center; margin-bottom: 8px; }
+        .day-header span { font-weight: bold; min-width: 60px; color: #2980b9; }
+        .day-header select { flex: 1; }
+        .day-options-row { display: flex; gap: 15px; align-items: center; padding-left: 70px; font-size: 13px; flex-wrap: wrap; }
+        .transit-info { font-size: 12px; color: #e67e22; margin-top: 6px; font-style: italic; padding-left: 70px; }
+        .checkbox-row { display: flex; align-items: center; gap: 10px; background: #fdfefe; padding: 10px; border: 1px solid #e2e8f0; border-radius: 5px; margin-top: 5px; }
+        .checkbox-row input { width: auto; }
+        .checkbox-row label { font-weight: normal; margin-bottom: 0; cursor: pointer; color: #2c3e50; }
+        .arrival-activities-box { background: #fdfefe; border: 1px solid #d1f2eb; border-radius: 5px; padding: 10px; margin-top: 8px; }
+        .arrival-activities-title { font-weight: bold; font-size: 13px; color: #117a65; margin-bottom: 6px; }
+        .arrival-activity-row { display: flex; align-items: center; gap: 8px; font-weight: normal; font-size: 13px; color: #2c3e50; margin-bottom: 4px; cursor: pointer; }
+        .arrival-activity-row input { width: auto; }
+        .output-box { background: #2c3e50; color: #fff; padding: 15px; border-radius: 6px; margin-top: 10px; white-space: pre-line; font-family: 'Consolas', 'Courier New', monospace; font-size: 13px; line-height: 1.5; }
+        .wishlist-region { margin-bottom: 6px; }
+        .wishlist-region-title { font-weight: bold; color: #2980b9; font-size: 13px; margin: 10px 0 4px; }
+        .itinerary-day-badge { display: inline-block; background: #2980b9; color: #fff; font-size: 11px; font-weight: bold; padding: 2px 8px; border-radius: 10px; margin-right: 8px; }
+        .order-badge { display: inline-block; background: #27ae60; color: #fff; font-size: 11px; font-weight: bold; min-width: 18px; height: 18px; line-height: 18px; text-align: center; border-radius: 50%; margin-left: 8px; }
+        .order-badge:empty { display: none; }
+        .waypoint-ovn-option { margin-left: 22px; color: #7f8c8d; font-size: 12px; }
+        .waypoint-ovn-option .order-badge { background: #e67e22; }
+        .hotel-tier-city-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #fdfefe; padding: 8px 10px; border: 1px solid #e2e8f0; border-radius: 5px; margin-top: 5px; }
+        .hotel-tier-city-row select { width: auto; min-width: 160px; }
+        .nights-input-wrap { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+        .nights-input-label { font-size: 12px; color: #7f8c8d; white-space: nowrap; }
+        .nights-input-wrap input[type="number"] { width: 55px; }
+        .passenger-row { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+        .passenger-row input[type="text"] { flex: 1; }
+        .passenger-row .btnRemovePax { flex: 0 0 auto; width: auto; background-color: #e74c3c; padding: 8px 12px; margin: 0; font-weight: bold; }
+        .passenger-row .btnRemovePax:hover { background-color: #c0392b; }
+        #printFooter, #firstNightHotelBox { display: none; }
+        @media print {
+            body { background: #fff; padding: 0; }
+            .container { box-shadow: none; padding: 10px; }
+            button, .top-bar, #wishlistContainer, #hotelTierByCityContainer, .arrival-activities-box,
+            .row, .checkbox-row, #btnCalc, #btnPrint, #passengerSection,
+            #lblInclusionOpts, #lblSpecialReq, #lblGuideLawNote, #lblKyaikhtoMtnNote, #lblBuddhaCollarboneHint,
+            input[type="checkbox"], input[type="number"], input[type="datetime-local"] { display: none !important; }
+            .result-box { display: block !important; border: none; background: #fff; }
+            #autoItineraryContainer { display: block; }
+            #printFooter { display: block !important; }
+            #firstNightHotelBox { display: block !important; }
+        }
+    </style>
+</head>
+<body>
+    <script>
+        // Light deterrents against casual copying. These do NOT provide real protection --
+        // anyone using browser dev tools or "view-source:" can still read this page's code --
+        // they only discourage casual right-click-save / copy-paste of the page.
+        document.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+        document.addEventListener('keydown', function (e) {
+            const k = e.key ? e.key.toUpperCase() : '';
+            if (k === 'F12') { e.preventDefault(); return; }
+            if ((e.ctrlKey || e.metaKey) && (k === 'U' || k === 'S')) { e.preventDefault(); return; }
+            if ((e.ctrlKey || e.metaKey) && e.shiftKey && (k === 'I' || k === 'J' || k === 'C')) { e.preventDefault(); return; }
+        });
+    </script>
+<div class="container">
+    <div class="top-bar">
+        <select id="langSelector" onchange="changeLanguage()">
+            <option value="en">English</option>
+            <option value="my">မြန်မာ (Burmese)</option>
+            <option value="si">සිංහල (Sinhala)</option>
+            <option value="th">ไทย (Thai)</option>
+            <option value="zh">中文 (Chinese)</option>
+        </select>
+    </div>
+    <h2 id="txtMainTitle">Colombo Burma Tour Calculator for Myanmar</h2>
+    <div class="subtitle" id="txtSubTitle">Advanced Costing, Flight Timing, Dynamic Location Activity & Special Arrangements Engine</div>
+
+    <!-- Passenger / Tour Leader Details -->
+    <div class="form-group" id="passengerSection">
+        <label id="lblPassengerHeader">Passenger / Tour Leader Names &amp; Passport Numbers:</label>
+        <div style="font-size: 12px; color: #999; margin-bottom: 8px;" id="lblPassengerHint">Optional — add one name, or as many as needed. Included in the printed passenger manifest.</div>
+        <div id="passengerListContainer">
+            <div class="passenger-row">
+                <input type="text" class="pax-name-input" placeholder="Full Name (as per passport)">
+                <input type="text" class="pax-passport-input" placeholder="Passport Number">
+                <button type="button" class="btnRemovePax" onclick="removePassengerRow(this)">&times;</button>
+            </div>
+        </div>
+        <button type="button" onclick="addPassengerRow()" id="btnAddPassenger" style="background-color:#7f8c8d; margin-top:6px; padding:8px;">+ Add Passenger / Tour Leader</button>
+    </div>
+
+    <!-- Flight Timing Inputs -->
+    <div class="row">
+        <div class="form-group">
+            <label for="arrDateTime" id="lblArr">Flight Arrival (Yangon):</label>
+            <input type="datetime-local" id="arrDateTime" onchange="autoCalculateDaysAndItinerary()">
+        </div>
+        <div class="form-group">
+            <label for="depDateTime" id="lblDep">Flight Departure (Yangon):</label>
+            <input type="datetime-local" id="depDateTime" onchange="autoCalculateDaysAndItinerary()">
+        </div>
+    </div>
+    <div class="row">
+        <div class="form-group">
+            <label for="computedDays" id="lblCompDays">Auto-Calculated Days:</label>
+            <input type="text" id="computedDays" readonly style="background-color: #eaeded; font-weight: bold;">
+        </div>
+        <div class="form-group">
+            <label for="computedNights" id="lblCompNights">Auto-Calculated Nights:</label>
+            <input type="text" id="computedNights" readonly style="background-color: #eaeded; font-weight: bold;">
+        </div>
+    </div>
+    <hr style="border: 0; border-top: 1px solid #ddd; margin: 20px 0;">
+    <!-- Component Inclusion Options -->
+    <div class="form-group">
+        <label id="lblInclusionOpts">Package Inclusions & Modular Controls:</label>
+        <div class="checkbox-row">
+            <input type="checkbox" id="includeTransport" checked onchange="toggleTransportConfig()">
+            <label for="includeTransport"><strong id="lblIncTrans">Include Transportation / Fleet Rental</strong></label>
+        </div>
+        <div class="checkbox-row">
+            <input type="checkbox" id="includeHotels" checked onchange="toggleHotelConfig()">
+            <label for="includeHotels"><strong id="lblIncHotel">Include Hotel Accommodations</strong></label>
+        </div>
+        <div class="checkbox-row">
+            <input type="checkbox" id="includeFood" checked onchange="toggleFoodConfig()">
+            <label for="includeFood"><strong id="lblIncFood">Include Meals & Dining</strong></label>
+        </div>
+        <div class="checkbox-row">
+            <input type="checkbox" id="includeGuide" checked onchange="updateTotals()">
+            <label for="includeGuide"><strong id="lblIncGuide">Include English-Speaking Guide</strong></label>
+        </div>
+        <div style="font-size: 11px; color: #999; margin: -2px 0 4px 26px;" id="lblGuideLawNote">If you decline our guide, please note Myanmar regulations require a licensed guide at many heritage sites — you'll need to arrange one independently.</div>
+        <div class="checkbox-row">
+            <input type="checkbox" id="includeEntrance" checked onchange="updateTotals()">
+            <label for="includeEntrance"><strong id="lblIncEntrance">Include Entrance & Attraction Fees</strong></label>
+        </div>
+        <div class="checkbox-row">
+            <input type="checkbox" id="shoppingDayReserve">
+            <label for="shoppingDayReserve"><strong id="lblShoppingDay">Reserve the Day Before Departure as a Shopping Day</strong> <span id="lblShoppingDayNote">(blocked for Yangon only — no other destinations that day)</span></label>
+        </div>
+    </div>
+    <hr style="border: 0; border-top: 1px solid #ddd; margin: 20px 0;">
+    <!-- Demographics -->
+    <div class="row">
+        <div class="form-group">
+            <label for="males" id="lblMales">Adult Males (100% Bed):</label>
+            <input type="number" id="males" value="2" min="0" oninput="updateTotals()">
+        </div>
+        <div class="form-group">
+            <label for="females" id="lblFemales">Adult Females (100% Bed):</label>
+            <input type="number" id="females" value="1" min="0" oninput="updateTotals()">
+        </div>
+    </div>
+    <div class="row">
+        <div class="form-group">
+            <label for="child6_11" id="lblChild6">Children 6–11 yrs (50% fee, shares parent bed):</label>
+            <input type="number" id="child6_11" value="0" min="0" oninput="updateTotals()">
+        </div>
+        <div class="form-group">
+            <label for="child12_up" id="lblChild12">Children 12+ yrs (100% fee, extra bed):</label>
+            <input type="number" id="child12_up" value="0" min="0" oninput="updateTotals()">
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="paxDisplay" id="lblPaxDisplay">Total Billing Passenger Units (Adult Equivalents):</label>
+        <input type="text" id="paxDisplay" readonly style="background-color: #eaeded; font-weight: bold;">
+    </div>
+    <!-- Destination Wishlist: guest picks where they want to go; the engine auto-builds the day-by-day route -->
+    <hr style="border: 0; border-top: 1px solid #ddd; margin: 20px 0;">
+    <label><strong id="lblWishlistHeader">Choose Your Destinations (the app auto-builds your day-by-day route):</strong></label>
+    <div style="font-size: 13px; color: #666; margin-bottom: 10px;" id="lblWishlistSub">Check every place you'd like to see. The engine works out which stops fit as same-day round trips and which need an overnight move, based on your travel dates and driving-time limits (start & end fixed to Yangon).</div>
+    <div style="font-size: 12px; color: #999; margin-bottom: 8px;" id="lblWishlistOrderHint">Tip: the order you check boxes in becomes your day-by-day travel order (shown as numbered badges). "On the way" cities fold their sightseeing km/time into the transfer and are never given an overnight; pick the matching "(overnight stay)" option instead if you want to spend a night there.</div>
+    <div id="wishlistContainer">
+        <div class="wishlist-region">
+            <div class="wishlist-region-title" id="lblRegionYangon">Near Yangon</div>
+            <label class="arrival-activity-row"><input type="checkbox" class="wishlist-item" value="yangon" onchange="onWishlistChange(this)"><span class="dest-label" data-dest="yangon">Return to Yangon</span><span class="order-badge"></span></label>
+            <label class="arrival-activity-row"><input type="checkbox" class="wishlist-item" value="bago" onchange="onWishlistChange(this)"><span class="dest-label" data-dest="bago">Bago (on the way)</span><span class="order-badge"></span></label>
+            <label class="arrival-activity-row waypoint-ovn-option"><input type="checkbox" class="wishlist-item" value="bago_ovn" onchange="onWishlistChange(this)"><span class="dest-label" data-dest="bago_ovn">Bago (overnight stay)</span><span class="order-badge"></span></label>
+            <label class="arrival-activity-row"><input type="checkbox" class="wishlist-item" value="kyaikhto" onchange="onWishlistChange(this)"><span class="dest-label" data-dest="kyaikhto">Kyaikhto / Golden Rock</span><span class="order-badge"></span></label>
+            <label class="arrival-activity-row"><input type="checkbox" class="wishlist-item" value="thanlyin" onchange="onWishlistChange(this)"><span class="dest-label" data-dest="thanlyin">Thanlyin</span><span class="order-badge"></span></label>
+        </div>
+        <div class="wishlist-region">
+            <div class="wishlist-region-title" id="lblRegionCentral">Central Myanmar</div>
+            <label class="arrival-activity-row"><input type="checkbox" class="wishlist-item" value="taungoo" onchange="onWishlistChange(this)"><span class="dest-label" data-dest="taungoo">Taungoo (on the way)</span><span class="order-badge"></span></label>
+            <label class="arrival-activity-row waypoint-ovn-option"><input type="checkbox" class="wishlist-item" value="taungoo_ovn" onchange="onWishlistChange(this)"><span class="dest-label" data-dest="taungoo_ovn">Taungoo (overnight stay)</span><span class="order-badge"></span></label>
+            <label class="arrival-activity-row"><input type="checkbox" class="wishlist-item" value="naypyitaw" onchange="onWishlistChange(this)"><span class="dest-label" data-dest="naypyitaw">Naypyitaw (on the way)</span><span class="order-badge"></span></label>
+            <label class="arrival-activity-row waypoint-ovn-option"><input type="checkbox" class="wishlist-item" value="naypyitaw_ovn" onchange="onWishlistChange(this)"><span class="dest-label" data-dest="naypyitaw_ovn">Naypyitaw (overnight stay)</span><span class="order-badge"></span></label>
+        </div>
+        <div class="wishlist-region">
+            <div class="wishlist-region-title" id="lblRegionMandalay">Bagan &amp; Mandalay Region</div>
+            <label class="arrival-activity-row"><input type="checkbox" class="wishlist-item" value="bagan" onchange="onWishlistChange(this)"><span class="dest-label" data-dest="bagan">Bagan</span><span class="order-badge"></span></label>
+            <label class="arrival-activity-row"><input type="checkbox" class="wishlist-item" value="mandalay" onchange="onWishlistChange(this)"><span class="dest-label" data-dest="mandalay">Mandalay</span><span class="order-badge"></span></label>
+            <label class="arrival-activity-row"><input type="checkbox" class="wishlist-item" value="sagaing" onchange="onWishlistChange(this)"><span class="dest-label" data-dest="sagaing">Sagaing</span><span class="order-badge"></span></label>
+            <label class="arrival-activity-row"><input type="checkbox" class="wishlist-item" value="paauk" onchange="onWishlistChange(this)"><span class="dest-label" data-dest="paauk">Pa Auk Monastery (Mandalay) (on the way)</span><span class="order-badge"></span></label>
+            <label class="arrival-activity-row waypoint-ovn-option"><input type="checkbox" class="wishlist-item" value="paauk_ovn" onchange="onWishlistChange(this)"><span class="dest-label" data-dest="paauk_ovn">Pa Auk Monastery (overnight stay)</span><span class="order-badge"></span></label>
+            <label class="arrival-activity-row"><input type="checkbox" class="wishlist-item" value="pyinoolwin" onchange="onWishlistChange(this)"><span class="dest-label" data-dest="pyinoolwin">Pyin Oo Lwin (Maymyo)</span><span class="order-badge"></span></label>
+        </div>
+        <div class="wishlist-region">
+            <div class="wishlist-region-title" id="lblRegionShan">Shan Hills &amp; Inle</div>
+            <label class="arrival-activity-row"><input type="checkbox" class="wishlist-item" value="kalaw" onchange="onWishlistChange(this)"><span class="dest-label" data-dest="kalaw">Kalaw (on the way)</span><span class="order-badge"></span></label>
+            <label class="arrival-activity-row waypoint-ovn-option"><input type="checkbox" class="wishlist-item" value="kalaw_ovn" onchange="onWishlistChange(this)"><span class="dest-label" data-dest="kalaw_ovn">Kalaw (overnight stay)</span><span class="order-badge"></span></label>
+            <label class="arrival-activity-row"><input type="checkbox" class="wishlist-item" value="pindaya" onchange="onWishlistChange(this)"><span class="dest-label" data-dest="pindaya">Pindaya (on the way)</span><span class="order-badge"></span></label>
+            <label class="arrival-activity-row waypoint-ovn-option"><input type="checkbox" class="wishlist-item" value="pindaya_ovn" onchange="onWishlistChange(this)"><span class="dest-label" data-dest="pindaya_ovn">Pindaya (overnight stay)</span><span class="order-badge"></span></label>
+            <label class="arrival-activity-row"><input type="checkbox" class="wishlist-item" value="taunggyi" onchange="onWishlistChange(this)"><span class="dest-label" data-dest="taunggyi">Taunggyi (on the way)</span><span class="order-badge"></span></label>
+            <label class="arrival-activity-row waypoint-ovn-option"><input type="checkbox" class="wishlist-item" value="taunggyi_ovn" onchange="onWishlistChange(this)"><span class="dest-label" data-dest="taunggyi_ovn">Taunggyi (overnight stay)</span><span class="order-badge"></span></label>
+            <label class="arrival-activity-row"><input type="checkbox" class="wishlist-item" value="inle" onchange="onWishlistChange(this)"><span class="dest-label" data-dest="inle">Inle Lake / Nyaungshwe</span><span class="order-badge"></span></label>
+        </div>
+        <div class="wishlist-region">
+            <div class="wishlist-region-title" id="lblRegionBeach">Beaches</div>
+            <label class="arrival-activity-row"><input type="checkbox" class="wishlist-item" value="ngwesaung" onchange="onWishlistChange(this)"><span class="dest-label" data-dest="ngwesaung">Ngwesaung Beach</span><span class="order-badge"></span></label>
+            <label class="arrival-activity-row"><input type="checkbox" class="wishlist-item" value="chaungtha" onchange="onWishlistChange(this)"><span class="dest-label" data-dest="chaungtha">Chaungtha Beach</span><span class="order-badge"></span></label>
+        </div>
+    </div>
+
+    <div id="hotelTierByCityContainer" style="margin-top:12px;"></div>
+
+    <div class="arrival-activities-box" style="margin-top:12px;">
+        <div class="arrival-activities-title lbl-day1-activities" id="lblDay1Activities">Optional: Yangon Arrival-Day (Day 1) Attractions — used only if Day 1 isn't spent on a wishlist day-trip:</div>
+        <label class="arrival-activity-row"><input type="checkbox" class="day1-attraction" data-time="1" data-key="chaukhtatgyi"><span class="arrival-activity-label" data-attr-key="chaukhtatgyi">Chaukhtatgyi Reclining Buddha (1 hr)</span></label>
+        <label class="arrival-activity-row"><input type="checkbox" class="day1-attraction" data-time="3" data-key="shwedagon" checked><span class="arrival-activity-label" data-attr-key="shwedagon">Shwedagon Pagoda – Sunset/Dusk Experience (3 hrs)</span></label>
+        <label class="arrival-activity-row"><input type="checkbox" class="day1-attraction" data-time="1.5" data-key="sule"><span class="arrival-activity-label" data-attr-key="sule">Sule Pagoda &amp; Downtown Heritage Walk (1.5 hrs)</span></label>
+        <label class="arrival-activity-row"><input type="checkbox" class="day1-attraction" data-time="2" data-key="bogyoke"><span class="arrival-activity-label" data-attr-key="bogyoke">Bogyoke Aung San Market (2 hrs)</span></label>
+    </div>
+
+    <div id="autoItineraryContainer" style="margin-top:12px;"></div>
+    <hr style="border: 0; border-top: 1px solid #ddd; margin: 20px 0;">
+    <div class="row" id="mealTierRow">
+        <div class="form-group">
+            <label for="mealsPerDay" id="lblMealsPerDay">Meals Included Per Day:</label>
+            <select id="mealsPerDay">
+                <option value="3" id="optFullBoard">Full Board (3 Meals: B, L, D — B free with hotel)</option>
+                <option value="2" id="optHalfBoard">Half Board (2 Meals: B & L or D — B free with hotel)</option>
+                <option value="1" id="optBfOnly">Breakfast Only (B free with hotel — no extra meal charge)</option>
+            </select>
+        </div>
+        <div class="form-group" style="visibility: hidden;"></div>
+    </div>
+    <div class="row" id="hotelTierRow">
+        <div class="form-group">
+            <label for="singleRooms" id="lblSingleRooms">Guests Wanting a Single Room (+30% supplement per single room, everyone else shares — max 3/room):</label>
+            <input type="number" id="singleRooms" value="0" min="0" oninput="updateTotals()">
+        </div>
+        <div class="form-group" style="visibility: hidden;"></div>
+    </div>
+    <div class="row" id="transportTierRow">
+        <div class="form-group" style="width: 100%;">
+            <label for="transportType" id="lblTransportType">Fleet / Transport Tier (Auto-Assigned by Pax Count):</label>
+            <select id="transportType" disabled style="background-color: #eaeded; font-weight: bold;">
+                <option value="car">Car (1–3 Pax)</option>
+                <option value="van">Van (4–6 Pax)</option>
+                <option value="bus20">Standard Coach 20 Pax Max ($150/day)</option>
+                <option value="coach32">Coach 32 Pax Max (+200,000 MMK Extra)</option>
+                <option value="coach42">Coach 42 Pax Max (+250,000 MMK Extra)</option>
+                <option value="coach49">Coach 49 Pax Max (+300,000 MMK Extra)</option>
+            </select>
+        </div>
+    </div>
+    <!-- Special Options & Add-ons -->
+    <div class="form-group">
+        <label id="lblSpecialReq">Special Requirements & Add-ons:</label>
+        <div class="checkbox-row">
+            <input type="checkbox" id="wheelchairReq">
+            <label for="wheelchairReq"><strong id="lblWheelchair">Wheelchair Assistance Needed</strong> <span id="lblWheelchairFree">(free — accessible vehicle & property coordination)</span></label>
+        </div>
+        <div class="checkbox-row">
+            <input type="checkbox" id="specialPooja">
+            <label for="specialPooja"><strong id="lblPooja">Special Pooja & Permission (Shwedagon, Jasmine Pooja)</strong> <span id="lblPoojaRate">(+$2 USD per person)</span></label>
+        </div>
+        <div class="checkbox-row">
+            <input type="checkbox" id="meditationCenter">
+            <label for="meditationCenter"><strong id="lblMeditation">Special Pooja & Permission in Meditation Centre with Donation</strong> <span id="lblMeditationRate">(+$15 USD per person)</span></label>
+        </div>
+        <div class="checkbox-row">
+            <input type="checkbox" id="monksAlms">
+            <label for="monksAlms"><strong id="lblMonksAlms">1,000 Monks Alms Giving</strong> <span id="lblMonksAlmsFree">(free)</span></label>
+        </div>
+        <div class="checkbox-row" id="rowBuddhaCollarbone" style="display:none;">
+            <input type="checkbox" id="buddhaCollarbone">
+            <label for="buddhaCollarbone"><strong id="lblBuddhaCollarbone">Buddha Collarbone Relic Display</strong> <span id="lblBuddhaCollarboneFree">(free)</span></label>
+        </div>
+        <div style="font-size: 11px; color: #999; margin: -2px 0 4px 26px; display:none;" id="lblBuddhaCollarboneHint">Available only when your itinerary includes Mandalay.</div>
+        <div class="checkbox-row">
+            <input type="checkbox" id="tourVideo">
+            <label for="tourVideo"><strong id="lblTourVideo">Video of the Tour</strong> <span id="lblTourVideoFree">(free)</span></label>
+        </div>
+        <div class="checkbox-row">
+            <input type="checkbox" id="tourSouvenir">
+            <label for="tourSouvenir"><strong id="lblTourSouvenir">Souvenir for the Full Tour</strong> <span id="lblTourSouvenirFree">(free)</span></label>
+        </div>
+        <div class="checkbox-row">
+            <input type="number" id="pirikaraSets" value="0" min="0" style="width:70px;">
+            <label for="pirikaraSets"><strong id="lblPirikara">Pirikara Donation Sets</strong> <span id="lblPirikaraRate">(+$40 USD per set)</span></label>
+        </div>
+        <div class="checkbox-row">
+            <input type="checkbox" id="templePoojaEvent">
+            <label for="templePoojaEvent"><strong id="lblTemplePooja">Overnight Temple Pooja Event</strong> <span id="lblTemplePoojaRate">(+$3,000 USD flat)</span></label>
+        </div>
+        <div class="checkbox-row">
+            <input type="checkbox" id="kyaikhtoMountaintop">
+            <label for="kyaikhtoMountaintop"><strong id="lblKyaikhtoMtn">Arrange Kyaikhto Mountaintop Hotel (Golden Rock Summit)</strong></label>
+        </div>
+        <div style="font-size: 11px; color: #999; margin: -2px 0 4px 26px;" id="lblKyaikhtoMtnNote">Note: standard Kyaikhto hotels are allocated at the Kinpun base camp. If a true mountaintop/summit hotel is arranged instead, guests must leave their main luggage at Kinpun and carry only overnight essentials up — we can still arrange this on request.</div>
+    </div>
+    <button onclick="calculateQuote()" id="btnCalc">Calculate Quotation & Route Feasibility</button>
+    <button onclick="window.print()" id="btnPrint" style="background-color:#2980b9; margin-top:8px;">Print / Save Quotation</button>
+    <div id="resultContainer" class="result-box">
+        <h3 id="resTitle">Quotation & Route Feasibility Summary</h3>
+        <div class="result-item"><span id="lblResPax">Passenger Breakdown:</span> <strong id="resPaxBreakdown"></strong></div>
+        <div class="result-item"><span id="lblResFree">Free Passengers (11+1 Rule):</span> <strong id="resFreePax"></strong></div>
+        <div class="result-item"><span id="lblResDuration">Total Tour Duration:</span> <strong id="resDuration"></strong></div>
+        <div class="result-item"><span id="lblResRoute">Total Route Distance (Inter-city + City Tours):</span> <strong id="resRouteInfo"></strong></div>
+        <hr>
+        <div class="result-item" style="font-size: 18px; color: #117a65;"><span id="lblResTotal">Final Package Total:</span> <strong id="resTotal"></strong></div>
+        <div class="result-item" style="font-size: 18px; color: #117a65;"><span id="lblResPerPerson">Cost Per Full Adult Unit:</span> <strong id="resPerPerson"></strong></div>
+        <!-- Breakdown Section (hidden per operator preference -- totals above still reflect it) -->
+        <div class="breakdown-section" id="costBreakdownSection" style="display:none;">
+            <h4 id="lblBdTitle">Cost Breakdown Details</h4>
+            <div class="result-item" id="rowBdTrans"><span id="lblBdTrans">Transport & Fleet Rental:</span> <strong id="bdTransport">$0.00</strong></div>
+            <div class="result-item" id="rowBdHotel"><span id="lblBdHotel">Hotel Accommodation:</span> <strong id="bdHotel">$0.00</strong></div>
+            <div class="result-item" id="rowBdMeals"><span id="lblBdMeals">Meals & Dining:</span> <strong id="bdMeals">$0.00</strong></div>
+            <div class="result-item" id="rowBdGuide"><span id="lblBdGuide">Guide Fee:</span> <strong id="bdGuide">$0.00</strong></div>
+            <div class="result-item" id="rowBdAttr"><span id="lblBdAttr">Entrance & Attraction Fees:</span> <strong id="bdAttractions">$0.00</strong></div>
+            <div class="result-item" id="rowBdLocal" style="display:none;"><span id="lblBdLocal">Local Site Transport (Pindaya / Inle / Kyaikhto):</span> <strong id="bdLocal">$0.00</strong></div>
+            <div class="result-item"><span id="lblBdIns">Travel Insurance & Permits:</span> <strong id="bdInsurance">$0.00</strong></div>
+            <div class="result-item"><span id="lblBdAdd">Special Add-ons & Services:</span> <strong id="bdAddons">$0.00</strong></div>
+        </div>
+
+        <!-- Passenger / Tour Leader manifest -- built from the names entered above -->
+        <div class="breakdown-section" id="passengerManifestSection" style="display:none;">
+            <h4 id="lblPassengerManifestTitle">Passenger / Tour Leader Manifest</h4>
+            <div class="output-box" id="passengerManifestOutput"></div>
+        </div>
+
+        <!-- First-night Yangon hotel -- internal mapping only, never shown on screen, print-only -->
+        <div id="firstNightHotelBox">
+            <div class="breakdown-section">
+                <h4 id="lblFirstNightHotelTitle">First Night Accommodation (Immigration Declaration)</h4>
+                <div id="firstNightHotelOutput" style="font-size: 14px; color: #2c3e50; line-height: 1.5;"></div>
+            </div>
+        </div>
+
+        <div id="feasibilityAlert"></div>
+        <!-- Smart Day 1 & Departure Timeline (merged from itinerary planner) -->
+        <div class="breakdown-section" id="smartTimelineSection" style="display:none;">
+            <h4 id="lblSmartTitle">Smart Day 1 & Departure Timeline</h4>
+            <div class="output-box" id="smartTimelineOutput"></div>
+        </div>
+        <div class="rules-reminder">
+            <strong id="lblRulesTitle">Mandatory Operational Rules Enforced:</strong>
+            <ul style="margin: 5px 0 0 15px; padding: 0;" id="lblRulesList">
+                <li>Passenger vehicle assignment: 1–3 pax = Car, 4–6 pax = Van, 7+ pax = Coach Bus.</li>
+                <li>Children 6–11 pay 50% (sharing parent bed); Children 12+ pay 100% (extra bed / share slot).</li>
+                <li>Stay/Sightseeing model: Local city tour km applies when staying in a city; inter-city distance applies when transferring between different locations.</li>
+                <li>Strict daily operational window (9:00 AM – 5:00 PM max 8 hours driving time / ~520 km).</li>
+            </ul>
+        </div>
+        <div class="notes" id="lblNotes">
+            * Incorporates toll gates, mandatory travel insurance ($3/pax), and regional attraction fees.
+        </div>
+        <div id="printFooter">
+            <hr style="border: none; border-top: 1px solid #ccc; margin: 18px 0 10px;">
+            <div style="text-align:center; font-size:11px; color:#555; line-height:1.6;">
+                <strong style="font-size:12px; color:#2c3e50;">Prabhath Wickramasinghe</strong><br>
+                Director<br>
+                Colombo Burma Travel Pkg<br>
+                <a href="https://www.feelmyanmar.com" style="color:#2980b9; text-decoration:none;">www.feelmyanmar.com</a><br>
+                Happy Hour Travels and Tour (registered Travel Agent)<br>
+                94/96, 1st Floor, Soe San Condo, Bo Aung Kyaw Road (Strand/Lower Block), Botahtaung Township, Yangon<br>
+                +959253966436 &nbsp;|&nbsp; prabhath@ypempiremm.com<br>
+                <span style="font-style:italic; color:#888;">All rights reserved YP Empire. This is a generated itinerary from Colombo Burma.</span>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+// Dictionary Translations including Burmese
+const translations = {
+    en: {
+        cities: {
+            yangon: "Yangon", thanlyin: "Thanlyin", bago: "Bago", kyaikhto: "Kyaikhto / Golden Rock",
+            taungoo: "Taungoo", naypyitaw: "Naypyitaw", bagan: "Bagan", mandalay: "Mandalay",
+            sagaing: "Sagaing", paauk: "Pa Auk Monastery (Mandalay)", pyinoolwin: "Pyin Oo Lwin (Maymyo)",
+            kalaw: "Kalaw", pindaya: "Pindaya", taunggyi: "Taunggyi", inle: "Inle Lake / Nyaungshwe",
+            ngwesaung: "Ngwesaung Beach", chaungtha: "Chaungtha Beach"
+        },
+        txtOnTheWaySuffix: "(on the way)",
+        txtOvernightStaySuffix: "(overnight stay)",
+        pageTitle: "Colombo Burma Tour Calculator for Myanmar",
+        txtMainTitle: "Colombo Burma Tour Calculator for Myanmar",
+        txtSubTitle: "Advanced Costing, Flight Timing, Dynamic Location Activity & Special Arrangements Engine",
+        lblArr: "Flight Arrival (Yangon):",
+        lblDep: "Flight Departure (Yangon):",
+        lblCompDays: "Auto-Calculated Days:",
+        lblCompNights: "Auto-Calculated Nights:",
+        lblInclusionOpts: "Package Inclusions & Modular Controls:",
+        lblIncTrans: "Include Transportation / Fleet Rental",
+        lblIncHotel: "Include Hotel Accommodations",
+        lblIncFood: "Include Meals & Dining",
+        lblMales: "Adult Males (100% Bed):",
+        lblFemales: "Adult Females (100% Bed):",
+        lblChild6: "Children 6–11 yrs (50% fee, shares parent bed):",
+        lblChild12: "Children 12+ yrs (100% fee, extra bed):",
+        lblPaxDisplay: "Total Billing Passenger Units (Adult Equivalents):",
+        lblItineraryHeader: "Day-by-Day Itinerary Planner & Transit Calculator (Start & End Fixed to Yangon)",
+        lblItinerarySub: "Select accommodation location per day. Choose between staying for local sightseeing or transferring to another destination.",
+        lblMealsPerDay: "Meals Included Per Day:",
+        optFullBoard: "Full Board (3 Meals: B, L, D — B free with hotel)",
+        optHalfBoard: "Half Board (2 Meals: B & L or D — B free with hotel)",
+        optBfOnly: "Breakfast Only (B free with hotel — no extra meal charge)",
+        lblHotelTier: "Default Hotel Tier Option:",
+        optHotel3: "3-Star Standard",
+        optHotel4: "4-Star Superior",
+        optHotel5: "5-Star Luxury (Where Available)",
+        lblRoomChoice: "Room Allocation Choice:",
+        optRoomShare: "Cost-Neutral Shared / Triple Rooming (Max 3 pax/room)",
+        optRoomSupp: "Private Single Rooms (+30% Single Supplement)",
+        lblTransportType: "Fleet / Transport Tier (Auto-Assigned by Pax Count):",
+        lblSpecialReq: "Special Requirements & Add-ons:",
+        lblWheelchair: "Wheelchair Assistance Needed",
+        lblPooja: "Special Pooja & Permission (Shwedagon, Jasmine Pooja)",
+        lblMeditation: "Special Pooja & Permission in Meditation Centre with Donation",
+        btnCalc: "Calculate Quotation & Route Feasibility",
+        resTitle: "Quotation & Route Feasibility Summary",
+        lblResPax: "Passenger Breakdown:",
+        lblResFree: "Free Passengers (11+1 Rule):",
+        lblResDuration: "Total Tour Duration:",
+        lblResRoute: "Total Route Distance (Inter-city + City Tours):",
+        lblResTotal: "Final Package Total:",
+        lblResPerPerson: "Cost Per Full Adult Unit:",
+        lblBdTitle: "Cost Breakdown Details",
+        lblBdTrans: "Transport & Fleet Rental:",
+        lblBdHotel: "Hotel Accommodation:",
+        lblBdMeals: "Meals & Dining:",
+        lblBdGuide: "Guide Fee:",
+        lblBdAttr: "Entrance & Attraction Fees:",
+        lblBdLocal: "Local Site Transport (Pindaya / Inle / Kyaikhto):",
+        lblBdIns: "Travel Insurance & Permits:",
+        lblBdAdd: "Special Add-ons & Services:",
+        lblRulesTitle: "Mandatory Operational Rules Enforced:",
+        lblNotes: "* Incorporates toll gates, mandatory travel insurance ($3/pax), and regional attraction fees.",
+        optSight: "City Sightseeing / Stay Mode (~45 km local tour)",
+        optTransfer: "Inter-City Transfer Mode (Distance between cities applied)",
+        bagoText: "Also stop / visit Bago on route today",
+        lblDay1Activities: "Select Yangon Arrival-Day Attractions (Day 1):",
+        attr_chaukhtatgyi: "Chaukhtatgyi Reclining Buddha (1 hr)",
+        attr_shwedagon: "Shwedagon Pagoda – Sunset/Dusk Experience (3 hrs)",
+        attr_sule: "Sule Pagoda & Downtown Heritage Walk (1.5 hrs)",
+        attr_bogyoke: "Bogyoke Aung San Market (2 hrs)",
+        lblSmartTitle: "Smart Day 1 & Departure Timeline",
+        smartHeaderMain: "SMART DAY 1 & DEPARTURE TIMELINE",
+        smartDay1Header: "DAY 1: ARRIVAL IN YANGON",
+        smartFinalHeader: "FINAL DAY: DEPARTURE FROM YANGON",
+        txtLanding: "Land at Yangon International Airport (RGN)",
+        txtTransferCheckin: "Transfer to hotel & check-in (~1.25 hrs), ready by",
+        txtSelectedStops: "Selected Day 1 stops:",
+        txtNoStops: "(No specific stops selected)",
+        txtActivitiesEnd: "Estimated activities end:",
+        txtDaylightWarn: "Smart Warning: selected activities push past the safe daylight window (6:30 PM). Consider trimming Day 1 activities or arranging an earlier arrival.",
+        txtDaylightOk: "Schedule optimized: all selected Day 1 attractions fit comfortably within the daylight window.",
+        txtLastTouringStop: "Last touring stop before return:",
+        txtReturnFlight: "Return flight departs:",
+        txtTransitBack: "Est. transit time back to RGN airport:",
+        txtRecommendedPickup: "Recommended hotel check-out / vehicle pickup:",
+        txtDepartureOk: "Departure-day timing looks comfortable.",
+        txtDepartureTight: "Warning: this requires a very early pickup / tight timing — please reconfirm with the driver and hotel.",
+        lblWishlistHeader: "Choose Your Destinations (the app auto-builds your day-by-day route):",
+        lblWishlistSub: "Check every place you'd like to see. The engine works out which stops fit as same-day round trips and which need an overnight move, based on your travel dates and driving-time limits (start & end fixed to Yangon).",
+        lblRegionYangon: "Near Yangon",
+        lblRegionCentral: "Central Myanmar",
+        lblRegionMandalay: "Bagan & Mandalay Region",
+        lblRegionShan: "Shan Hills & Inle",
+        lblRegionBeach: "Beaches",
+        txtDayTripPrefix: "Day trip from",
+        txtDayTripTo: "to",
+        txtRelocatePrefix: "Travel from",
+        txtRelocateTo: "to (overnight stay)",
+        txtFreeDayPrefix: "Sightseeing day in",
+        txtLongHaulWarn: "Long-haul day (over the 8-hour driving limit) — consider an internal flight or an overnight stop along the way",
+        txtUnplacedWarn: "These didn't fit in the days available:",
+        txtUnplacedSuggest: "Remove a destination or add more days to include them.",
+        txtSpareDaysInfo: "You have {n} spare day(s) at {base} — add another destination to your wishlist, or enjoy an extra sightseeing day there.",
+        lblHotelTierByCity: "Hotel Tier & Nights by Destination:",
+        lblNightsInput: "Nights:",
+        lblSingleRooms: "Guests Wanting a Single Room (+30% supplement per single room, everyone else shares — max 3/room):",
+        txtZigZagWarn: "Your chosen order backtracks more than a direct route would need",
+        txtWaypointFolded: "Also passing through / stopping at",
+        txtOnTheWaySuggest: "These only fit as a same-day round trip and there wasn't room in your schedule; if you'd like to stay overnight instead, tick the \"(overnight stay)\" option for:",
+        txtKyaikhtoWarn: "Kyaikhto (Golden Rock) is an overnight stop in your itinerary. Note: mountaintop hotels require leaving baggage at the Kinpun base camp and are generally not recommended — tick \"Arrange Kyaikhto Mountaintop Hotel\" below if you'd like us to arrange this anyway.",
+        lblKyaikhtoMtn: "Arrange Kyaikhto Mountaintop Hotel (Golden Rock Summit)",
+        lblKyaikhtoMtnNote: "Note: standard Kyaikhto hotels are allocated at the Kinpun base camp. If a true mountaintop/summit hotel is arranged instead, guests must leave their main luggage at Kinpun and carry only overnight essentials up — we can still arrange this on request.",
+        txtYangonFirstLastNote: "Recommended: book a 5-star hotel for the first and last night in Yangon — a stronger arrival/departure experience with a great breakfast.",
+        txtInleLakeNote: "Recommended: choose a hotel on or near the lake — better views, and an easy walk to your private boat jetty.",
+        txtGuideLawNote: "Guide fee not included: Myanmar regulations require a licensed guide at many heritage sites, so please arrange one independently if you decline ours.",
+        txtShoppingDay: "Shopping Day",
+        txtShoppingDayNote: "Reserved as a free shopping day in Yangon — no other destinations scheduled.",
+        txtShoppingDayTooFewDays: "There isn't enough time in this itinerary to reserve a dedicated shopping day (at least 3 days total are needed).",
+        txtPreShoppingReturn: "Return transfer to Yangon the evening before the reserved shopping day, so the shopping day itself is fully free.",
+        txtShoppingDayTightReturn: "The reserved shopping day starts with a same-day return transfer to Yangon — there wasn't a spare day available to move the return to the evening before.",
+        txtFreePaxRedistNote: "{n} free passenger(s) under the 11+1 rule — their share of the cost has been redistributed across the {paying} paying traveler(s) in the per-person price above.",
+        txtReturnToYangon: "Return to Yangon",
+        lblPassengerHeader: "Passenger / Tour Leader Names & Passport Numbers:",
+        lblPassengerHint: "Optional — add one name, or as many as needed. Included in the printed passenger manifest.",
+        lblPaxNamePlaceholder: "Full Name (as per passport)",
+        lblPaxPassportPlaceholder: "Passport Number",
+        btnAddPassenger: "+ Add Passenger / Tour Leader",
+        lblPassengerManifestTitle: "Passenger / Tour Leader Manifest",
+        txtNameNotProvided: "(name not provided)",
+        lblPassportNo: "Passport",
+        lblFirstNightHotelTitle: "First Night Accommodation (Immigration Declaration)",
+        txtNightsShortfall: "Only fit {n} fewer night(s) than requested at {city} — remove a destination or add more days to get the full stay.",
+        txtRequestedNightNote: "Extra night added to meet your requested length of stay."
+    },
+    my: {
+        cities: {
+            yangon: "ရန်ကုန်", thanlyin: "သန်လျင်", bago: "ပဲခူး", kyaikhto: "ကျိုက်ထီးရိုး (ခြေရင်းတောင်)",
+            taungoo: "တောင်ငူ", naypyitaw: "နေပြည်တော်", bagan: "ပုဂံ", mandalay: "မန္တလေး",
+            sagaing: "စစ်ကိုင်း", paauk: "ပါအောက်တောရ (မန္တလေး)", pyinoolwin: "ပြင်ဦးလွင် (မေမြို့)",
+            kalaw: "ကလော", pindaya: "ပင်းတယ", taunggyi: "တောင်ကြီး", inle: "အင်းလေးကန် (ညောင်ရွှေ)",
+            ngwesaung: "ငွေဆောင်ကမ်းခြေ", chaungtha: "ချောင်းသာကမ်းခြေ"
+        },
+        txtOnTheWaySuffix: "(လမ်းတွင်ဖြတ်သန်း)",
+        txtOvernightStaySuffix: "(တစ်ညအိပ်)",
+        pageTitle: "မြန်မာနိုင်ငံ ခရီးစဉ်နှင့် ကုန်ကျစရိတ် တွက်ချက်ရေးစက်",
+        txtMainTitle: "မြန်မာနိုင်ငံ ခရီးစဉ်နှင့် ကုန်ကျစရိတ် တွက်ချက်ရေးစက်",
+        txtSubTitle: "အဆင့်မြင့် ကုန်ကျစရိတ်၊ လေယာဉ်အချိန်ဇယား၊ နေရာဒေသအလိုက် လှုပ်ရှားမှုများနှင့် အထူးစီစဉ်မှုစနစ်",
+        lblArr: "လေယာဉ်ဆိုက်ရောက်မည့်အချိန် (ရန်ကုန်):",
+        lblDep: "လေယာဉ်ထွက်ခွာမည့်အချိန် (ရန်ကုန်):",
+        lblCompDays: "အလိုအလျောက် တွက်ချက်ထားသော ရက်ပေါင်း:",
+        lblCompNights: "အလိုအလျောက် တွက်ချက်ထားသော ညပေါင်း:",
+        lblInclusionOpts: "ပက်ကေ့ချ်ပါဝင်မှုများနှင့် ရွေးချယ်စရာ ထိန်းချုပ်မှုများ:",
+        lblIncTrans: "ယာဉ် / သယ်ယူပို့ဆောင်ရေး ဝန်ဆောင်မှု ထည့်သွင်းရန်",
+        lblIncHotel: "ဟိုတယ် တည်းခိုခန်းများ ထည့်သွင်းရန်",
+        lblIncFood: "အစားအစာနှင့် ကျွေးမွေးစရိတ် ထည့်သွင်းရန်",
+        lblMales: "ကျား (၁၀၀% ကုတင်):",
+        lblFemales: "မ (၁၀၀% ကုတင်):",
+        lblChild6: "ကလေး ၆-၁၁ နှစ် (၅၀% ကြေး၊ မိဘကုတင်မျှဝေရန်):",
+        lblChild12: "ကလေး ၁၂ နှစ်နှင့်အထက် (၁၀၀% ကြေး၊ အပိုကုတင်):",
+        lblPaxDisplay: "စုစုပေါင်း ဘေလ်ဆောင်မည့် ခရီးသည်ယူနစ် (အရွယ်ရောက်ပြီးသူနှင့် ညီမျှသည်):",
+        lblItineraryHeader: "နေ့စဉ် ခရီးစဉ်ရေးဆွဲသူနှင့် ယာဉ်သွားလာမှု တွက်ချက်စက် (ရန်ကုန်တွင် စတင်၍ ရန်ကုန်၌ ပြီးဆုံးသည်)",
+        lblItinerarySub: "နေ့အလိုက် တည်းခိုမည့်နေရာကို ရွေးချယ်ပါ။ မြို့တွင်း လည်ပတ်ရန်နေထိုင်ခြင်း သို့မဟုတ် အခြားမြို့သို့ ကူးပြောင်းခြင်းကို ရွေးချယ်နိုင်ပါသည်။",
+        lblMealsPerDay: "တစ်ရက်လျှင် ပါဝင်သော အစားအစာများ:",
+        optFullBoard: "သုံးနပ်စာ (နံနက်၊ နေ့၊ ည — နံနက်စာ ဟိုတယ်တွင် အခမဲ့)",
+        optHalfBoard: "နှစ်နပ်စာ (နံနက်စာ ဟိုတယ်တွင် အခမဲ့)",
+        optBfOnly: "နံနက်စာသာ (ဟိုတယ်တွင် အခမဲ့ — ထပ်ဆောင်းအစားအစာခ မရှိ)",
+        lblHotelTier: "ဟိုတယ် အဆင့်ရွေးချယ်မှု:",
+        optHotel3: "၃ ကြယ်ပွင့် စံချိန်မီ",
+        optHotel4: "၄ ကြယ်ပွင့် အကောင်းစား",
+        optHotel5: "၅ ကြယ်ပွင့် အထက်တန်းစား",
+        lblRoomChoice: "အခန်းခွဲဝေမှု ရွေးချယ်စရာ:",
+        optRoomShare: "အခန်းဖက်မျှဝေခြင်း (အခန်းတစ်ခန်းလျှင် အများဆုံး ၃ ဦး)",
+        optRoomSupp: "တစ်ကိုယ်တော် တည်းခိုရန် သီးသန့်အခန်း (+၃၀% အပိုကြေး)",
+        lblTransportType: "ယာဉ်အမျိုးအစား (ခရီးသည်ဦးရေအလိုက် အလိုအလျောက် သတ်မှတ်သည်):",
+        lblSpecialReq: "အထူးလိုအပ်ချက်များနှင့် ဝန်ဆောင်မှုများ:",
+        lblWheelchair: "ဘီးတပ်ကုတင် (Wheelchair) အကူအညီ လိုအပ်သည်",
+        lblPooja: "အထူးပူဇော်ပွဲနှင့် ခွင့်ပြုချက် (ရွှေတိဂုံ၊ စမ္ပယ်ပန်း ပူဇော်ပွဲ)",
+        lblMeditation: "တရားစခန်းတွင် အလှူငွေဖြင့် အထူးပူဇော်ခွင့်",
+        btnCalc: "ဈေးနှုန်းနှင့် ခရီးစဉ် ဖြစ်နိုင်ခြေကို တွက်ချက်ရန်",
+        resTitle: "ဈေးနှုန်းနှင့် ခရီးစဉ် ဖြစ်နိုင်ခြေ အကျဉ်းချုပ်",
+        lblResPax: "ခရီးသည် အသေးစိတ်:",
+        lblResFree: "အခမဲ့ ခရီးသည်များ (၁၁+၁ စည်းမျဉ်း):",
+        lblResDuration: "စုစုပေါင်း ခရီးစဉ်ကြာချိန်:",
+        lblResRoute: "စုစုပေါင်း ခရီးအကွာအဝေး:",
+        lblResTotal: "နောက်ဆုံး စုစုပေါင်း ပက်ကေ့ချ်တန်ဖိုး:",
+        lblResPerPerson: "တစ်ဦးကျ ပျမ်းမျှ ကုန်ကျစရိတ်:",
+        lblBdTitle: "ကုန်ကျစရိတ် အသေးစိတ်ခွဲခြမ်းစိတ်ဖြာချက်",
+        lblBdTrans: "ယာဉ်နှင့် သယ်ယူပို့ဆောင်ရေးငှားရမ်းခ:",
+        lblBdHotel: "ဟိုတယ် တည်းခိုခ:",
+        lblBdMeals: "အစားအစာနှင့် ကျွေးမွေးစရိတ်:",
+        lblBdGuide: "လမ်းညွှန်ခ:",
+        lblBdAttr: "ဝင်ကြေးနှင့် နေရာဝင်ရောက်ခွင့်များ:",
+        lblBdLocal: "ဒေသတွင်း ခရီးစဉ်ပို့ဆောင်ခ (ပင်းတယ / အင်းလေး / ကျိုက်ထီးရိုး):",
+        lblBdIns: "ခရီးသွား အာမခံနှင့် ခွင့်ပြုမိန့်များ:",
+        lblBdAdd: "အထူး ဝန်ဆောင်မှုများနှင့် အပိုပစ္စည်းများ:",
+        lblRulesTitle: "မဖြစ်မနေ လိုက်နာရမည့် လုပ်ငန်းလည်ပတ်မှု စည်းမျဉ်းများ:",
+        lblNotes: "* လမ်းတံတားဂိတ်ကြေးများ၊ မဖြစ်မနေ ခရီးသွားအာမခံ (တစ်ဦးလျှင် $3) နှင့် ဒေသန္တရ ဝင်ကြေးများ ပါဝင်ပြီးဖြစ်သည်။",
+        optSight: "မြို့တွင်း လည်ပတ်ခြင်း / တည်းခိုမည့်ပုံစံ (~၄၅ ကီလိုမီတာ မြို့တွင်းခရီး)",
+        optTransfer: "မြို့ပြအချင်းချင်း ကူးပြောင်းသည့်ပုံစံ (မြို့များအကြား အကွာအဝေးကို တွက်ချက်သည်)",
+        bagoText: "ယနေ့ ခရီးလမ်းကြောင်းတွင် ပဲခူးသို့ပါ ဝင်ရောက်ရန် / လည်ပတ်ရန်",
+        lblDay1Activities: "ရန်ကုန်ရောက်ရက် (Day 1) လည်ပတ်လိုသည့်နေရာများကို ရွေးပါ:",
+        attr_chaukhtatgyi: "ချောက်ထက်ကြီး လှဲလျောင်းဘုရား (၁ နာရီ)",
+        attr_shwedagon: "ရွှေတိဂုံစေတီတော် - ညနေခင်း/နေဝင်ချိန် အလည်အပတ် (၃ နာရီ)",
+        attr_sule: "ဆူးလေစေတီနှင့် မြို့ထဲသမိုင်းဝင်လမ်းလျှောက် (၁.၅ နာရီ)",
+        attr_bogyoke: "ဗိုလ်ချုပ်အောင်ဆန်း ဈေး (၂ နာရီ)",
+        lblSmartTitle: "အသိပညာဖြင့် Day 1 နှင့် ပြန်လည်ထွက်ခွာမည့်ရက် အချိန်ဇယား",
+        smartHeaderMain: "အသိပညာဖြင့် DAY 1 နှင့် ထွက်ခွာမည့်ရက် အချိန်ဇယား",
+        smartDay1Header: "DAY 1: ရန်ကုန်သို့ရောက်ရှိခြင်း",
+        smartFinalHeader: "နောက်ဆုံးရက်: ရန်ကုန်မှ ထွက်ခွာခြင်း",
+        txtLanding: "ရန်ကုန်အပြည်ပြည်ဆိုင်ရာလေဆိပ် (RGN) သို့ ဆိုက်ရောက်",
+        txtTransferCheckin: "ဟိုတယ်သို့ လွှဲပြောင်း၍ Check-in ဝင်ရန် (~၁.၂၅ နာရီ)၊ အသင့်ဖြစ်မည့်အချိန်",
+        txtSelectedStops: "Day 1 တွင် ရွေးချယ်ထားသောနေရာများ:",
+        txtNoStops: "(သီးသန့်နေရာများ မရွေးချယ်ရသေးပါ)",
+        txtActivitiesEnd: "ခန့်မှန်းလှုပ်ရှားမှုများ ပြီးဆုံးချိန်:",
+        txtDaylightWarn: "သတိပေးချက်: ရွေးချယ်ထားသော လှုပ်ရှားမှုများသည် လုံခြုံသော နေအလင်းရောင်အချိန် (ညနေ ၆:၃၀) ကျော်လွန်နေပါသည်။ Day 1 လှုပ်ရှားမှုများ လျှော့ချရန် (သို့) စောစော ရောက်ရှိရန် စီစဉ်ပါ။",
+        txtDaylightOk: "အချိန်ဇယား သင့်တင့်ပါသည်- ရွေးချယ်ထားသော Day 1 နေရာအားလုံး နေအလင်းရောင်အတွင်း အဆင်ပြေစွာ ပါဝင်ပါသည်။",
+        txtLastTouringStop: "ပြန်ခြင်းမပြုမီ နောက်ဆုံးလည်ပတ်ခဲ့သောနေရာ:",
+        txtReturnFlight: "ပြန်လည်ထွက်ခွာမည့် လေယာဉ်အချိန်:",
+        txtTransitBack: "ရန်ကုန်လေဆိပ်သို့ ပြန်လည်ခရီးသွားရမည့် ခန့်မှန်းအချိန်:",
+        txtRecommendedPickup: "အကြံပြုထားသော ဟိုတယ် Check-out / ယာဉ်ထွက်ချိန်:",
+        txtDepartureOk: "ထွက်ခွာမည့်ရက် အချိန်ဇယားသည် သင့်တင့်ပါသည်။",
+        txtDepartureTight: "သတိပေးချက်: အလွန်စောစော ယာဉ်ထွက်ရန် လိုအပ်နိုင်သည် — ယာဉ်မောင်းနှင့် ဟိုတယ်ကို ပြန်လည်အတည်ပြုပါ။",
+        lblWishlistHeader: "သင့်ခရီးစဉ်နေရာများကို ရွေးချယ်ပါ (အက်ပ်က နေ့စဉ်ခရီးစဉ်ကို အလိုအလျောက် တည်ဆောက်ပေးပါမည်):",
+        lblWishlistSub: "သွားလည်လိုသောနေရာများကို ရွေးချယ်ပါ။ သင့်ခရီးစဉ်ရက်စွဲများနှင့် ယာဉ်မောင်းချိန်ကန့်သတ်ချက်များအပေါ် မူတည်၍ မည်သည့်နေရာများကို တစ်ရက်တည်း အသွားအပြန်ပြုလုပ်နိုင်ပြီး မည်သည့်နေရာများကို တစ်ညအိပ်ပြောင်းရွှေ့ရန်လိုအပ်သည်ကို အင်ဂျင်က တွက်ချက်ပေးပါမည် (အစနှင့်အဆုံးကို ရန်ကုန်တွင် သတ်မှတ်ထားသည်)။",
+        lblRegionYangon: "ရန်ကုန်အနီးတဝိုက်",
+        lblRegionCentral: "အလယ်ပိုင်းမြန်မာ",
+        lblRegionMandalay: "ပုဂံနှင့် မန္တလေးဒေသ",
+        lblRegionShan: "ရှမ်းကုန်းပြင်မြင့်နှင့် အင်းလေး",
+        lblRegionBeach: "ပင်လယ်ကမ်းခြေများ",
+        txtDayTripPrefix: "မှ တစ်ရက်တည်းခရီးစဉ်",
+        txtDayTripTo: "သို့",
+        txtRelocatePrefix: "မှ ခရီးဆက်ခြင်း",
+        txtRelocateTo: "သို့ (တစ်ညအိပ်)",
+        txtFreeDayPrefix: "မြို့တွင်း လည်ပတ်ရက် -",
+        txtLongHaulWarn: "ခရီးရှည်နေ့ (၈ နာရီ ယာဉ်မောင်းချိန်ကန့်သတ်ချက်ထက် ကျော်လွန်) — ပြည်တွင်းလေယာဉ်အသုံးပြုရန် သို့မဟုတ် လမ်းခုလတ်တွင် တစ်ညအိပ်ရပ်နားရန် စဉ်းစားပါ",
+        txtUnplacedWarn: "ရရှိနိုင်သောရက်များအတွင်း မကိုက်ညီသောနေရာများ:",
+        txtUnplacedSuggest: "နေရာတစ်ခုကို ဖယ်ရှားပါ သို့မဟုတ် ထည့်သွင်းရန်ရက်ထပ်ထည့်ပါ။",
+        txtSpareDaysInfo: "{base} တွင် အပိုရက် {n} ရက်ရှိပါသည် — သင့်စာရင်းသို့ နေရာထပ်ထည့်ပါ (သို့) ထိုနေရာတွင် အပိုလည်ပတ်ရက်အဖြစ် ခံစားပါ။",
+        lblHotelTierByCity: "မြို့အလိုက် ဟိုတယ်အဆင့်နှင့် ညအိပ်ရေ:",
+        lblNightsInput: "ညအိပ်ရေ:",
+        lblSingleRooms: "တစ်ကိုယ်တော်အခန်း လိုချင်သူများ (တစ်ခန်းလျှင် +၃၀% အပိုကြေး၊ ကျန်သူများ အတူတကွနေထိုင်ရန် — အများဆုံး ၃ ဦး/အခန်း):",
+        txtZigZagWarn: "သင်ရွေးချယ်ထားသောအစီအစဉ်သည် တိုက်ရိုက်လမ်းကြောင်းထက် ပိုမိုကွေ့ကောက်နေသည်",
+        txtWaypointFolded: "ဖြတ်သန်း/ရပ်နားမည့်နေရာများ",
+        txtOnTheWaySuggest: "ဤနေရာများသည် တစ်ရက်တည်းအသွားအပြန်အဖြစ်သာ ကိုက်ညီပြီး သင့်အချိန်ဇယားတွင် နေရာမလုံလောက်ပါ။ တစ်ညအိပ်လိုပါက အောက်ပါနေရာများအတွက် \"(overnight stay)\" ကို ရွေးချယ်ပါ -",
+        txtKyaikhtoWarn: "ကျိုက်ထီးရိုး (ရွှေကျောက်တော်ကြီး) သည် သင့်ခရီးစဉ်တွင် တစ်ညအိပ်နေရာဖြစ်သည်။ သတိပြုရန်- တောင်ထိပ်ဟိုတယ်များတွင် ခြင်္သေ့ (Kinpun) စခန်း၌ အထုပ်အပိုးများ ချထားခဲ့ရန်လိုအပ်ပြီး အထူးအကြံပြုချက် မဟုတ်ပါ — သို့သော် တောင်းဆိုပါက စီစဉ်ပေးနိုင်ပါသည်။",
+        lblKyaikhtoMtn: "ကျိုက်ထီးရိုး တောင်ထိပ်ဟိုတယ် စီစဉ်ပါ (ရွှေကျောက်တော်ကြီး ထိပ်ဆုံး)",
+        lblKyaikhtoMtnNote: "သတိပြုရန်- ပုံမှန်ကျိုက်ထီးရိုးဟိုတယ်များသည် ခြင်္သေ့ (Kinpun) စခန်းတွင် ရှိသည်။ တောင်ထိပ်ဟိုတယ်ကို အမှန်တကယ် စီစဉ်ပါက အဓိကအထုပ်အပိုးများကို ခြင်္သေ့စခန်း၌ ချထားခဲ့ရပြီး တစ်ညအိပ်လိုအပ်သောပစ္စည်းများသာ ယူဆောင်ရန် လိုအပ်ပါသည် — တောင်းဆိုပါက စီစဉ်ပေးနိုင်ပါသည်။",
+        txtYangonFirstLastNote: "အကြံပြုချက်- ရန်ကုန်ရှိ ပထမညနှင့် နောက်ဆုံးညအတွက် ၅ ကြယ်ဟိုတယ်ကို အကြံပြုပါသည် — ရောက်ရှိချိန်/ထွက်ခွာချိန်တွင် ပိုမိုကောင်းမွန်သော အတွေ့အကြုံနှင့် နံနက်စာ အထူးကောင်းမွန်စွာ ရရှိနိုင်ပါသည်။",
+        txtInleLakeNote: "အကြံပြုချက်- အင်းလေးကန်အနီး သို့မဟုတ် ကန်ပေါ်ရှိ ဟိုတယ်ကို ရွေးချယ်ပါ — ရှုခင်းပိုမိုကောင်းမွန်ပြီး သင့်ကိုယ်ပိုင်လှေဆိပ်သို့ လမ်းလျှောက်ရန် လွယ်ကူပါသည်။",
+        txtGuideLawNote: "လမ်းညွှန်ခ မပါဝင်ပါ- မြန်မာနိုင်ငံစည်းမျဉ်းများအရ အထင်ကရဘာသာရေးနေရာများစွာတွင် လိုင်စင်ရလမ်းညွှန်လိုအပ်သဖြင့် ကျွန်ုပ်တို့၏လမ်းညွှန်ကို ပယ်ချပါက ကိုယ်ပိုင်စီစဉ်ပေးပါရန်။",
+        txtShoppingDay: "စျေးဝယ်ရက်",
+        txtShoppingDayNote: "ရန်ကုန်တွင် အခမဲ့ စျေးဝယ်ရက်အဖြစ် သီးသန့်ထားရှိထားသည် — အခြားခရီးစဉ်နေရာများ မစီစဉ်ထားပါ။",
+        txtShoppingDayTooFewDays: "ဤခရီးစဉ်တွင် သီးသန့်စျေးဝယ်ရက်တစ်ရက် သတ်မှတ်ရန်အတွက် အချိန်လုံလောက်မှုမရှိပါ (အနည်းဆုံး ၃ ရက် လိုအပ်သည်)။",
+        txtPreShoppingReturn: "စျေးဝယ်ရက်အပြည့်အဝ အားလပ်နိုင်ရန် ရန်ကုန်သို့ ပြန်လည်ရွှေ့ပြောင်းခြင်းကို စျေးဝယ်ရက်၏ ရှေ့နေ့ ညနေပိုင်းတွင် စီစဉ်ထားသည်။",
+        txtShoppingDayTightReturn: "သီးသန့်စျေးဝယ်ရက်သည် ရန်ကုန်သို့ တစ်နေ့တည်း ပြန်လည်ရွှေ့ပြောင်းခြင်းဖြင့် စတင်သည် — ရှေ့နေ့သို့ ရွှေ့ပေးရန် အားလပ်ရက်မရှိတော့ပါ။",
+        txtFreePaxRedistNote: "11+1 စည်းမျဉ်းအရ အခမဲ့ခရီးသည် {n} ဦး ရှိပါသည် —၎င်းတို့၏ကုန်ကျစရိတ်ဝေစုကို ငွေပေးချေမည့် ခရီးသည် {paying} ဦးအကြားတွင် ပြန်လည်ခွဲဝေပေးထားသည် (အထက်ပါ တစ်ဦးချင်းစျေးနှုန်းတွင် ထည့်သွင်းထားသည်)။",
+        txtReturnToYangon: "ရန်ကုန်သို့ ပြန်လာရန်",
+        lblPassengerHeader: "ခရီးသည်/ဦးဆောင်လမ်းညွှန် အမည်နှင့် နိုင်ငံကူးလက်မှတ်အမှတ်များ -",
+        lblPassengerHint: "ချန်ထားနိုင်ပါသည် — အမည်တစ်ခု (သို့) လိုအပ်သလောက် ထည့်ပါ။ ပုံနှိပ်ထုတ်သည့် ခရီးသည်စာရင်းတွင် ပါဝင်ပါမည်။",
+        lblPaxNamePlaceholder: "အမည်အပြည့်အစုံ (နိုင်ငံကူးလက်မှတ်အတိုင်း)",
+        lblPaxPassportPlaceholder: "နိုင်ငံကူးလက်မှတ်အမှတ်",
+        btnAddPassenger: "+ ခရီးသည်/ဦးဆောင်လမ်းညွှန် ထပ်ထည့်ရန်",
+        lblPassengerManifestTitle: "ခရီးသည်/ဦးဆောင်လမ်းညွှန် စာရင်း",
+        txtNameNotProvided: "(အမည် မဖော်ပြရသေးပါ)",
+        lblPassportNo: "နိုင်ငံကူးလက်မှတ်",
+        lblFirstNightHotelTitle: "ပထမညအိပ် တည်းခိုရာဟိုတယ် (လူဝင်မှုကြီးကြပ်ရေးအတွက်)",
+        txtNightsShortfall: "{city} တွင် တောင်းဆိုထားသည်ထက် {n} ညနည်းပါသည် — နေရာတစ်ခုကို ဖယ်ရှားပါ သို့မဟုတ် ထပ်မံရက်ထည့်ပါ။",
+        txtRequestedNightNote: "သင်တောင်းဆိုထားသော နေထိုင်ရက်အတွက် ညအပို ထည့်သွင်းထားသည်။"
+    },
+    si: {
+        cities: {
+            yangon: "යැංගෝන්", thanlyin: "තන්ලීන්", bago: "බාගෝ", kyaikhto: "කයික්තෝ / ගෝල්ඩන් රොක්",
+            taungoo: "තවුංගු", naypyitaw: "නේපිඩෝ", bagan: "බාගාන්", mandalay: "මණ්ඩලේ",
+            sagaing: "සගයිං", paauk: "පා අවුක් ආරාමය (මණ්ඩලේ)", pyinoolwin: "පින් ඌ ලුවින් (මේමියෝ)",
+            kalaw: "කලෝ", pindaya: "පින්ඩායා", taunggyi: "තවුංජි", inle: "ඉන්ලේ විල (නයොංෂ්වේ)",
+            ngwesaung: "ග්වේසෝං වෙරළ", chaungtha: "චෝංතා වෙරළ"
+        },
+        txtOnTheWaySuffix: "(මාර්ගයේදී)",
+        txtOvernightStaySuffix: "(රාත්‍රී නවාතැන්)",
+        pageTitle: "කොළඹ බුරුම සංචාරක ගණක යන්ත්‍රය (මියන්මාරය)",
+        txtMainTitle: "කොළඹ බුරුම සංචාරක ගණක යන්ත්‍රය මියන්මාරය සඳහා",
+        txtSubTitle: "උසස් පිරිවැය, ගුවන් ගමන් වේලාවන්, ගතික ස්ථාන ක්‍රියාකාරකම් සහ විශේෂ ఏర్సුම් පද්ධතිය",
+        lblArr: "ගුවන් යානය පැමිණීම (ရန်ကုန်):",
+        lblDep: "ගුවන් යානය පිටත්වීම (ရန်ကုန်):",
+        lblCompDays: "ස්වයංක්‍රීයව ගණනය කළ දින:",
+        lblCompNights: "ස්වයංක්‍රීයව ගණනය කළ රාත්‍රී:",
+        lblInclusionOpts: "පැකේජ ඇතුළත් කිරීම් සහ පාලන:",
+        lblIncTrans: "ප්‍රවාහන / වාහන කුලිය ඇතුළත් කරන්න",
+        lblIncHotel: "හෝටල් නවාතැන් ඇතුළත් කරන්න",
+        lblIncFood: "ආහාර සහ කෑම වේල් ඇතුළත් කරන්න",
+        lblMales: "වැඩිහිටි පිරිමි (100% ඇඳ):",
+        lblFemales: "වැඩිහිටි කාන්තා (100% ඇඳ):",
+        lblChild6: "වයස අවුරුදු 6-11 ළමයින් (50% ගාස්තු, දෙමාපියන්ගේ ඇඳ බෙදා ගනී):",
+        lblChild12: "වයස අවුරුදු 12ට වැඩි ළමයින් (100% ගාස්තු, අමතර ඇඳ):",
+        lblPaxDisplay: "මුළු බිල්පත් මගී ඒකක:",
+        lblItineraryHeader: "දිනෙන් දින ගමන් මාර්ග සැලසුම්කරු සහ ප්‍රවාහන ගණක යන්ත්‍රය (ආරම්භය සහ අවසානය රන්ජුන් හි ස්ථාවරයි)",
+        lblItinerarySub: "සෑම දිනකම නවාතැන් ගන්නා ස්ථානය තෝරන්න. නගරය තුළ නවාතැන් ගන්නා විට නගර නැරඹුම් සැතපුම් එකතු වේ, වෙනත් ගමනාන්තයකට යන විට නගර අතර දුර එකතු වේ.",
+        lblMealsPerDay: "දිනකට ඇතුළත් ආහාර:",
+        optFullBoard: "සම්පූර්ණ ආහාර (ආහාර වේල් 3: උදේ, දවල්, රෑ — උදේ ආහාරය හෝටලයේ නොමිලේ)",
+        optHalfBoard: "අර්ධ ආහාර (ආහාර වේල් 2 — උදේ ආහාරය හෝටලයේ නොමිලේ)",
+        optBfOnly: "උදෑසන ආහාරය පමණි (හෝටලයේ නොමිලේ — අමතර ගාස්තුවක් නැත)",
+        lblHotelTier: "හෝටල් මට්ටම:",
+        optHotel3: "තරු 3 ප්‍රමිතිය",
+        optHotel4: "තරු 4 උසස්",
+        optHotel5: "තරු 5 සුඛෝපභෝගී",
+        lblRoomChoice: "කාමර වෙන් කිරීමේ තේරීම:",
+        optRoomShare: "පොදු කාමර (උපරිම 3/කාමරය)",
+        optRoomSupp: "තනි පුද්ගල කාමර (+30% අතිරේක)",
+        lblTransportType: "ප්‍රවාහන වාහන කාණ්ඩය (ස්වයංක්‍රීයව පවරනු ලැබේ):",
+        lblSpecialReq: "විශේෂ අවශ්‍යතා සහ අමතර දෑ:",
+        lblWheelchair: "රෝද පුටු ආධාර අවශ්‍යයි",
+        lblPooja: "විශේෂ පූජා සහ අවසරය (ෂ්වේඩගොන්, යස්මින් පූජාව)",
+        lblMeditation: "භාවනා මධ්‍යස්ථානයේ පරිත්‍යාගය සමඟ විශේෂ පූජාව",
+        btnCalc: "ඇස්තමේන්තුව සහ ගමන් මාර්ගය ගණනය කරන්න",
+        resTitle: "ඇස්තමේන්තු සහ ගමන් මාර්ගයේ යෝග්‍යතා සාරාංශය",
+        lblResPax: "මගී විස්තරය:",
+        lblResFree: "නොමිලේ මගීන් (11+1 නීතිය):",
+        lblResDuration: "මුළු සංචාරක කාලය:",
+        lblResRoute: "මුළු මාර්ග දුර:",
+        lblResTotal: "අවසාන පැකේජ මුළු එකතුව:",
+        lblResPerPerson: "සම්පූර්ණ වැඩිහිටි ඒකකයක් සඳහා පිරිවැය:",
+        lblBdTitle: "පිරිවැය බිඳවැටීමේ විස්තර",
+        lblBdTrans: "ප්‍රවාහන සහ වාහන කුලිය:",
+        lblBdHotel: "හෝටල් නවාතැන්:",
+        lblBdMeals: "ආහාර:",
+        lblBdAttr: "ඇතුළත්වීමේ ගාස්තු:",
+        lblBdLocal: "පින්ඩාය / ඉන්ලේ / ක්යයික්තෝ දේශීය ප්‍රවාහන ගාස්තුව:",
+        lblBdIns: "සංචාරක රක්ෂණ සහ බලපත්‍ර:",
+        lblBdAdd: "විශේෂ සේවා:",
+        lblRulesTitle: "අනිවාර්ය මෙහෙයුම් නීති:",
+        lblNotes: "* ටෝල් ගේට්ටු සහ සංචාරක රක්ෂණ ($3/මගී) ඇතුළත් වේ.",
+        optSight: "නගර චාරිකාව / රැඳී සිටීමේ ක්‍රමය (~කිමී 45 ක ප්‍රදේශය)",
+        optTransfer: "නගර අතර මාරුවීමේ ක්‍රමය (නගර අතර දුර යෙදේ)",
+        bagoText: "අද දින ගමනේදී ပဲခူး (Bago) වෙතද පිවිසෙන්න",
+        lblDay1Activities: "රංගුන් පැමිණීමේ දිනයේ (Day 1) නරඹන ස්ථාන තෝරන්න:",
+        attr_chaukhtatgyi: "චෝක්තට්ජි නිදි බුදු පිළිමය (පැය 1)",
+        attr_shwedagon: "ෂ්වේඩගොන් පැගෝඩාව - සන්ධ්‍යා අත්දැකීම (පැය 3)",
+        attr_sule: "සුලේ පැගෝඩාව සහ නගර උරුම ඇවිදීම (පැය 1.5)",
+        attr_bogyoke: "බෝජ්‍යෝකේ අවුං සාන් වෙළඳපොළ (පැය 2)",
+        lblSmartTitle: "බුද්ධිමත් Day 1 සහ පිටත්වීමේ කාල සටහන",
+        smartHeaderMain: "බුද්ධිමත් DAY 1 සහ පිටත්වීමේ කාල සටහන",
+        smartDay1Header: "DAY 1: රංගුන් වෙත පැමිණීම",
+        smartFinalHeader: "අවසන් දිනය: රංගුන් වෙතින් පිටත්වීම",
+        txtLanding: "රංගුන් ජාත්‍යන්තර ගුවන් තොටුපොළ (RGN) වෙත ළඟා වීම",
+        txtTransferCheckin: "හෝටලයට මාරුවී check-in වීම (~පැය 1.25), සූදානම් වන වේලාව",
+        txtSelectedStops: "Day 1 සඳහා තෝරාගත් ස්ථාන:",
+        txtNoStops: "(විශේෂිත ස්ථාන තෝරා නොමැත)",
+        txtActivitiesEnd: "ක්‍රියාකාරකම් අවසන් වන ඇස්තමේන්තුගත වේලාව:",
+        txtDaylightWarn: "අවවාදය: තෝරාගත් ක්‍රියාකාරකම් ආරක්ෂිත දිවා කාලය (සවස 6:30) ඉක්මවා යයි. Day 1 ක්‍රියාකාරකම් අඩු කරන්න හෝ වේගවත් පැමිණීමක් සලසන්න.",
+        txtDaylightOk: "කාල සටහන ප්‍රශස්තයි: තෝරාගත් සියලු Day 1 ස්ථාන දිවා කාලය තුළ පහසුවෙන් ගැලපේ.",
+        txtLastTouringStop: "ආපසු පැමිණීමට පෙර අවසන් සංචාරක ස්ථානය:",
+        txtReturnFlight: "ආපසු ගුවන් ගමන පිටත් වන වේලාව:",
+        txtTransitBack: "RGN ගුවන් තොටුපොළට ආපසු යාමට ඇස්තමේන්තුගත කාලය:",
+        txtRecommendedPickup: "නිර්දේශිත හෝටල් check-out / වාහන ලබා ගැනීමේ වේලාව:",
+        txtDepartureOk: "පිටත්වීමේ දින කාල සටහන පහසුයි.",
+        txtDepartureTight: "අවවාදය: ඉතා ඉක්මන් වේලාවක ලබා ගැනීමක් අවශ්‍ය විය හැක — රියදුරු සහ හෝටලය සමඟ නැවත තහවුරු කරන්න."
+    },
+    th: {
+        cities: {
+            yangon: "ย่างกุ้ง", thanlyin: "ตันลยิน", bago: "หงสาวดี (พะโค)", kyaikhto: "ไจ๊โท่ / พระธาตุอินทร์แขวน",
+            taungoo: "ตองอู", naypyitaw: "เนปิดอว์", bagan: "พุกาม", mandalay: "มัณฑะเลย์",
+            sagaing: "สะกาย", paauk: "วัดป่าอ๊อก (มัณฑะเลย์)", pyinoolwin: "ปยินอูลวิน (เมเมียว)",
+            kalaw: "กะลอ", pindaya: "ปินดายา", taunggyi: "ตองยี", inle: "ทะเลสาบอินเล (ยองชเว)",
+            ngwesaung: "หาดงเวส่อง", chaungtha: "หาดจ่องธา"
+        },
+        txtOnTheWaySuffix: "(ระหว่างทาง)",
+        txtOvernightStaySuffix: "(พักค้างคืน)",
+        pageTitle: "เครื่องคำนวณการเดินทางพม่าสำหรับเมียนมาร์",
+        txtMainTitle: "เครื่องคำนวณการเดินทางพม่าสำหรับเมียนมาร์",
+        txtSubTitle: "ระบบคำนวณต้นทุน เวลาเที่ยวบิน การเลือกกิจกรรมตามสถานที่ และบริการพิเศษ",
+        lblArr: "เวลาเครื่องบินถึง (ย่างกุ้ง):",
+        lblDep: "เวลาเครื่องบินออก (ย่างกุ้ง):",
+        lblCompDays: "จำนวนวันที่คำนวณอัตโนมัติ:",
+        lblCompNights: "จำนวนคืนที่คำนวณอัตโนมัติ:",
+        lblInclusionOpts: "การรวมแพ็กเกจและการควบคุม:",
+        lblIncTrans: "รวมบริการขนส่ง / เช่ารถ",
+        lblIncHotel: "รวมที่พักโรงแรม",
+        lblIncFood: "รวมอาหารและเครื่องดื่ม",
+        lblMales: "ผู้ชายผู้ใหญ่ (เตียง 100%):",
+        lblFemales: "ผู้หญิงผู้ใหญ่ (เตียง 100%):",
+        lblChild6: "เด็กอายุ 6–11 ปี (50% แชร์เตียงกับผู้ปกครอง):",
+        lblChild12: "เด็กอายุ 12 ปีขึ้นไป (100% เตียงเสริม):",
+        lblPaxDisplay: "จำนวนหน่วยผู้โดยสารเทียบเท่าผู้ใหญ่:",
+        lblItineraryHeader: "วางแผนการเดินทางรายวันและคำนวณการเดินทาง (เริ่มต้นและสิ้นสุดที่ย่างกุ้ง)",
+        lblItinerarySub: "เลือกสถานที่พักแต่ละวัน หากเที่ยวชมเมืองในที่พักจะคิดระยะทางเที่ยวเมือง หากเดินทางข้ามเมืองจะคิดระยะทางระหว่างเมือง",
+        lblMealsPerDay: "อาหารรวมต่อวัน:",
+        optFullBoard: "รวมอาหาร 3 มื้อ (เช้า, กลางวัน, เย็น — อาหารเช้าฟรีจากโรงแรม)",
+        optHalfBoard: "รวมอาหาร 2 มื้อ (อาหารเช้าฟรีจากโรงแรม)",
+        optBfOnly: "เฉพาะอาหารเช้า (ฟรีจากโรงแรม — ไม่มีค่าใช้จ่ายเพิ่ม)",
+        lblHotelTier: "ระดับโรงแรม:",
+        optHotel3: "มาตรฐาน 3 ดาว",
+        optHotel4: "เหนือกว่า 4 ดาว",
+        optHotel5: "หรูหรา 5 ดาว",
+        lblRoomChoice: "การจัดสรรห้องพัก:",
+        optRoomShare: "ห้องพักรวม/แชร์ (สูงสุด 3 คน/ห้อง)",
+        optRoomSupp: "ห้องเดี่ยวส่วนตัว (+30% ค่าห้องเดี่ยว)",
+        lblTransportType: "ประเภทรถขนส่ง (จัดสรรอัตโนมัติ):",
+        lblSpecialReq: "ความต้องการพิเศษและบริการเสริม:",
+        lblWheelchair: "ต้องการความช่วยเหลือรถเข็น",
+        lblPooja: "พิธีบูชาและขออนุญาตพิเศษ (ชเวดากอง, พิธีบูชาดอกมะลิ)",
+        lblMeditation: "พิธีบูชาและขออนุญาตพิเศษในศูนย์ปฏิบัติธรรมพร้อมบริจาค",
+        btnCalc: "คำนวณใบเสนอราคาและความเป็นไปได้",
+        resTitle: "สรุปใบเสนอราคาและความเป็นไปได้เส้นทาง",
+        lblResPax: "รายละเอียดผู้โดยสาร:",
+        lblResFree: "ผู้โดยสารฟรี (กฎ 11+1):",
+        lblResDuration: "ระยะเวลาทัวร์ทั้งหมด:",
+        lblResRoute: "ระยะทางรวมเส้นทาง:",
+        lblResTotal: "ยอดรวมแพ็กเกจสุดท้าย:",
+        lblResPerPerson: "ค่าใช้จ่ายต่อหน่วยผู้ใหญ่เต็ม:",
+        lblBdTitle: "รายละเอียดการแยกต้นทุน",
+        lblBdTrans: "ค่าขนส่งและรถเช่า:",
+        lblBdHotel: "ค่าที่พักโรงแรม:",
+        lblBdMeals: "ค่าอาหาร:",
+        lblBdAttr: "ค่าเข้าชมสถานที่:",
+        lblBdLocal: "ค่าขนส่งท้องถิ่น (ปินดายา / อินเล / ไจ๊โท่):",
+        lblBdIns: "ประกันการเดินทางและใบอนุญาต:",
+        lblBdAdd: "บริการเสริมพิเศษ:",
+        lblRulesTitle: "กฎการดำเนินงานบังคับ:",
+        lblNotes: "* รวมค่าผ่านทาง ประกันการเดินทาง ($3/คน) และค่าเข้าชม",
+        optSight: "เที่ยวชมเมือง/โหมดพักผ่อน (~45 กม. ทัวร์ท้องถิ่น)",
+        optTransfer: "โหมดโอนย้ายระหว่างเมือง (ใช้ระยะทางระหว่างเมือง)",
+        bagoText: "แวะเที่ยวเมืองพะโค (Bago) ระหว่างทางวันนี้",
+        lblDay1Activities: "เลือกสถานที่ท่องเที่ยวในวันแรกที่ย่างกุ้ง (Day 1):",
+        attr_chaukhtatgyi: "พระนอนเจ๊าทัตจี (1 ชม.)",
+        attr_shwedagon: "เจดีย์ชเวดากอง - ชมพระอาทิตย์ตก (3 ชม.)",
+        attr_sule: "เจดีย์ซูเลและเดินชมย่านเมืองเก่า (1.5 ชม.)",
+        attr_bogyoke: "ตลาดโบโจ๊กอองซาน (2 ชม.)",
+        lblSmartTitle: "ตารางเวลาอัจฉริยะวันแรกและวันเดินทางกลับ",
+        smartHeaderMain: "ตารางเวลาอัจฉริยะวันแรก (DAY 1) และวันเดินทางกลับ",
+        smartDay1Header: "วันที่ 1: เดินทางถึงย่างกุ้ง",
+        smartFinalHeader: "วันสุดท้าย: ออกเดินทางจากย่างกุ้ง",
+        txtLanding: "เครื่องลงจอดที่สนามบินนานาชาติย่างกุ้ง (RGN)",
+        txtTransferCheckin: "เดินทางไปโรงแรมและเช็คอิน (~1.25 ชม.) พร้อมเวลา",
+        txtSelectedStops: "สถานที่ที่เลือกในวันที่ 1:",
+        txtNoStops: "(ไม่ได้เลือกสถานที่)",
+        txtActivitiesEnd: "เวลาสิ้นสุดกิจกรรมโดยประมาณ:",
+        txtDaylightWarn: "คำเตือน: กิจกรรมที่เลือกเกินช่วงเวลากลางวันที่ปลอดภัย (18:30 น.) ควรลดกิจกรรมวันแรกหรือจัดเวลาถึงให้เร็วขึ้น",
+        txtDaylightOk: "ตารางเวลาเหมาะสม: กิจกรรมวันที่ 1 ที่เลือกทั้งหมดอยู่ในช่วงเวลากลางวัน",
+        txtLastTouringStop: "จุดท่องเที่ยวสุดท้ายก่อนเดินทางกลับ:",
+        txtReturnFlight: "เที่ยวบินขาออก:",
+        txtTransitBack: "เวลาเดินทางกลับสนามบิน RGN โดยประมาณ:",
+        txtRecommendedPickup: "เวลาเช็คเอาท์ / รับรถแนะนำ:",
+        txtDepartureOk: "กำหนดเวลาวันเดินทางกลับเหมาะสมดี",
+        txtDepartureTight: "คำเตือน: อาจต้องรับช่วงเช้ามาก — กรุณายืนยันกับคนขับและโรงแรมอีกครั้ง"
+    },
+    zh: {
+        cities: {
+            yangon: "仰光", thanlyin: "丹林", bago: "勃固", kyaikhto: "大金石（吉谛虐）",
+            taungoo: "东吁", naypyitaw: "内比都", bagan: "蒲甘", mandalay: "曼德勒",
+            sagaing: "实皆", paauk: "帕奥禅林（曼德勒）", pyinoolwin: "彬乌伦（眉苗）",
+            kalaw: "甘保", pindaya: "彬达雅", taunggyi: "东枝", inle: "茵莱湖（良瑞）",
+            ngwesaung: "温桑海滩", chaungtha: "昌塔海滩"
+        },
+        txtOnTheWaySuffix: "（顺路）",
+        txtOvernightStaySuffix: "（过夜）",
+        pageTitle: "科ombo缅甸旅游计算器",
+        txtMainTitle: "缅甸旅游行程及费用计算器",
+        txtSubTitle: "高级成本核算、航班时间、动态地点活动及特殊安排引擎",
+        lblArr: "航班抵达（仰光）：",
+        lblDep: "航班离开（仰光）：",
+        lblCompDays: "自动计算天数：",
+        lblCompNights: "自动计算夜数：",
+        lblInclusionOpts: "套餐包含项目与模块控制：",
+        lblIncTrans: "包含交通 / 车队租用",
+        lblIncHotel: "包含酒店住宿",
+        lblIncFood: "包含餐饮服务",
+        lblMales: "成年男性（100%床位）：",
+        lblFemales: "成年女性（100%床位）：",
+        lblChild6: "6-11岁儿童（50%费率，共享父母床位）：",
+        lblChild12: "12岁及以上儿童（100%费率，加床）：",
+        lblPaxDisplay: "总计计费旅客单位（成人当量）：",
+        lblItineraryHeader: "每日行程规划与交通计算器（起点与终点固定为仰光）",
+        lblItinerarySub: "选择每日住宿地点。若在市内停留则计算市区游览距离，若跨城市移动则计算城市间公路距离。",
+        lblMealsPerDay: "每日包含餐食：",
+        optFullBoard: "全膳（3餐：早、午、晚 — 早餐由酒店免费提供）",
+        optHalfBoard: "半膳（2餐 — 早餐由酒店免费提供）",
+        optBfOnly: "仅含早餐（酒店免费提供 — 不另收费）",
+        lblHotelTier: "酒店星级选项：",
+        optHotel3: "三星级标准",
+        optHotel4: "四星级高级",
+        optHotel5: "五星级豪华",
+        lblRoomChoice: "房间分配选择：",
+        optRoomShare: "经济合住 / 三人间（最多3人/间）",
+        optRoomSupp: "私人单人间（+30%单房差）",
+        lblTransportType: "车队 / 交通等级（按人数自动分配）：",
+        lblSpecialReq: "特殊要求与附加服务：",
+        lblWheelchair: "需要轮椅协助",
+        lblPooja: "特别法事与许可（大金寺，茉莉花供奉）",
+        lblMeditation: "在冥想中心进行特别法事与供养",
+        btnCalc: "计算报价与路线可行性",
+        resTitle: "报价与路线可行性摘要",
+        lblResPax: "旅客明细：",
+        lblResFree: "免费旅客（11+1规则）：",
+        lblResDuration: "总旅游时长：",
+        lblResRoute: "总路线距离：",
+        lblResTotal: "最终套餐总价：",
+        lblResPerPerson: "每位全额成人单位成本：",
+        lblBdTitle: "成本明细详情",
+        lblBdTrans: "交通与车队租用：",
+        lblBdHotel: "酒店住宿：",
+        lblBdMeals: "餐饮服务：",
+        lblBdAttr: "门票与景点费用：",
+        lblBdLocal: "当地交通费（彬达雅 / 茵莱湖 / 大金石）：",
+        lblBdIns: "旅行保险与许可：",
+        lblBdAdd: "特殊附加服务：",
+        lblRulesTitle: "强制执行运营规则：",
+        lblNotes: "* 包含过路费、强制旅行保险（$3/人）及区域景点门票。",
+        optSight: "市区游览/停留模式（约45公里本地游）",
+        optTransfer: "跨城市转乘模式（应用城市间距离）",
+        bagoText: "今天路途中顺便经停/游览勃固（Bago）",
+        lblDay1Activities: "选择仰光抵达当天（第1天）游览景点：",
+        attr_chaukhtatgyi: "乔达基卧佛寺（1小时）",
+        attr_shwedagon: "大金塔 - 日落黄昏体验（3小时）",
+        attr_sule: "苏雷塔与市区历史街区漫步（1.5小时）",
+        attr_bogyoke: "波昂昂山市场（2小时）",
+        lblSmartTitle: "智能第1天与返程时间表",
+        smartHeaderMain: "智能第1天与返程时间表",
+        smartDay1Header: "第1天：抵达仰光",
+        smartFinalHeader: "最后一天：从仰光出发返程",
+        txtLanding: "抵达仰光国际机场（RGN）",
+        txtTransferCheckin: "前往酒店并办理入住（约1.25小时），预计就绪时间",
+        txtSelectedStops: "第1天已选景点：",
+        txtNoStops: "（未选择特定景点）",
+        txtActivitiesEnd: "预计活动结束时间：",
+        txtDaylightWarn: "智能提醒：所选活动超出安全日照时段（18:30）。建议减少第1天活动或安排更早抵达。",
+        txtDaylightOk: "行程已优化：所选第1天景点均可在日照时段内轻松完成。",
+        txtLastTouringStop: "返程前最后游览地点：",
+        txtReturnFlight: "返程航班起飞时间：",
+        txtTransitBack: "预计返回RGN机场的车程时间：",
+        txtRecommendedPickup: "建议的酒店退房/车辆接送时间：",
+        txtDepartureOk: "返程当天时间安排合理。",
+        txtDepartureTight: "警告：可能需要非常早的接送时间——请与司机和酒店再次确认。"
+    }
+};
+function changeLanguage() {
+    let lang = document.getElementById('langSelector').value;
+    let t = translations[lang] || translations['en'];
+    document.getElementById('pageTitle').innerText = t.pageTitle;
+    document.getElementById('txtMainTitle').innerText = t.txtMainTitle;
+    document.getElementById('txtSubTitle').innerText = t.txtSubTitle;
+    document.getElementById('lblArr').innerText = t.lblArr;
+    document.getElementById('lblDep').innerText = t.lblDep;
+    document.getElementById('lblCompDays').innerText = t.lblCompDays;
+    document.getElementById('lblCompNights').innerText = t.lblCompNights;
+    document.getElementById('lblInclusionOpts').innerText = t.lblInclusionOpts;
+    document.getElementById('lblIncTrans').innerText = t.lblIncTrans;
+    document.getElementById('lblIncHotel').innerText = t.lblIncHotel;
+    document.getElementById('lblIncFood').innerText = t.lblIncFood;
+    document.getElementById('lblMales').innerText = t.lblMales;
+    document.getElementById('lblFemales').innerText = t.lblFemales;
+    document.getElementById('lblChild6').innerText = t.lblChild6;
+    document.getElementById('lblChild12').innerText = t.lblChild12;
+    document.getElementById('lblPaxDisplay').innerText = t.lblPaxDisplay;
+    document.getElementById('lblMealsPerDay').innerText = t.lblMealsPerDay;
+    document.getElementById('optFullBoard').innerText = t.optFullBoard;
+    document.getElementById('optHalfBoard').innerText = t.optHalfBoard;
+    document.getElementById('optBfOnly').innerText = t.optBfOnly;
+    document.getElementById('lblTransportType').innerText = t.lblTransportType;
+    document.getElementById('lblSpecialReq').innerText = t.lblSpecialReq;
+    document.getElementById('lblWheelchair').innerText = t.lblWheelchair;
+    document.getElementById('lblPooja').innerText = t.lblPooja;
+    document.getElementById('lblMeditation').innerText = t.lblMeditation;
+    document.getElementById('btnCalc').innerText = t.btnCalc;
+    document.getElementById('resTitle').innerText = t.resTitle;
+    document.getElementById('lblResPax').innerText = t.lblResPax;
+    document.getElementById('lblResFree').innerText = t.lblResFree;
+    document.getElementById('lblResDuration').innerText = t.lblResDuration;
+    document.getElementById('lblResRoute').innerText = t.lblResRoute;
+    document.getElementById('lblResTotal').innerText = t.lblResTotal;
+    document.getElementById('lblResPerPerson').innerText = t.lblResPerPerson;
+    document.getElementById('lblBdTitle').innerText = t.lblBdTitle;
+    document.getElementById('lblBdTrans').innerText = t.lblBdTrans;
+    document.getElementById('lblBdHotel').innerText = t.lblBdHotel;
+    document.getElementById('lblBdMeals').innerText = t.lblBdMeals;
+    document.getElementById('lblBdAttr').innerText = t.lblBdAttr;
+    document.getElementById('lblBdLocal').innerText = t.lblBdLocal;
+    document.getElementById('lblBdIns').innerText = t.lblBdIns;
+    document.getElementById('lblBdAdd').innerText = t.lblBdAdd;
+    document.getElementById('lblRulesTitle').innerText = t.lblRulesTitle;
+    document.getElementById('lblNotes').innerText = t.lblNotes;
+    document.getElementById('lblSmartTitle').innerText = t.lblSmartTitle;
+    // Update the destination wishlist labels
+    let tt = (key) => t[key] || translations.en[key] || key;
+    document.getElementById('lblWishlistHeader').innerText = tt('lblWishlistHeader');
+    document.getElementById('lblWishlistSub').innerText = tt('lblWishlistSub');
+    document.getElementById('lblRegionYangon').innerText = tt('lblRegionYangon');
+    document.getElementById('lblRegionCentral').innerText = tt('lblRegionCentral');
+    document.getElementById('lblRegionMandalay').innerText = tt('lblRegionMandalay');
+    document.getElementById('lblRegionShan').innerText = tt('lblRegionShan');
+    document.getElementById('lblRegionBeach').innerText = tt('lblRegionBeach');
+    // Translate each destination checkbox label (city name + "on the way"/"overnight stay" suffix).
+    document.querySelectorAll('.dest-label').forEach(span => {
+        const dest = span.dataset.dest;
+        if (!dest) return;
+        if (dest === 'yangon') { span.innerText = tt('txtReturnToYangon'); return; }
+        const forced = dest.endsWith('_ovn');
+        const city = forced ? dest.slice(0, -4) : dest;
+        let label = cn(city);
+        if (forced) label += ' ' + tt('txtOvernightStaySuffix');
+        else if (typeof isWaypointCity === 'function' && isWaypointCity(city)) label += ' ' + tt('txtOnTheWaySuffix');
+        span.innerText = label;
+    });
+    document.getElementById('lblSingleRooms').innerText = tt('lblSingleRooms');
+    if (document.getElementById('lblKyaikhtoMtn')) document.getElementById('lblKyaikhtoMtn').innerText = tt('lblKyaikhtoMtn');
+    if (document.getElementById('lblKyaikhtoMtnNote')) document.getElementById('lblKyaikhtoMtnNote').innerText = tt('lblKyaikhtoMtnNote');
+    document.getElementById('lblBdGuide').innerText = tt('lblBdGuide');
+    // Passenger / Tour Leader section + any already-added rows.
+    if (document.getElementById('lblPassengerHeader')) document.getElementById('lblPassengerHeader').innerText = tt('lblPassengerHeader');
+    if (document.getElementById('lblPassengerHint')) document.getElementById('lblPassengerHint').innerText = tt('lblPassengerHint');
+    if (document.getElementById('btnAddPassenger')) document.getElementById('btnAddPassenger').innerText = tt('btnAddPassenger');
+    if (document.getElementById('lblPassengerManifestTitle')) document.getElementById('lblPassengerManifestTitle').innerText = tt('lblPassengerManifestTitle');
+    if (document.getElementById('lblFirstNightHotelTitle')) document.getElementById('lblFirstNightHotelTitle').innerText = tt('lblFirstNightHotelTitle');
+    document.querySelectorAll('.pax-name-input').forEach(el => { el.placeholder = tt('lblPaxNamePlaceholder'); });
+    document.querySelectorAll('.pax-passport-input').forEach(el => { el.placeholder = tt('lblPaxPassportPlaceholder'); });
+    updateHotelTierPanel();
+    // Update Day 1 arrival-activities widget (merged from itinerary planner)
+    document.querySelectorAll('.lbl-day1-activities').forEach(lbl => {
+        lbl.innerText = t.lblDay1Activities;
+    });
+    document.querySelectorAll('.arrival-activity-label').forEach(lbl => {
+        let key = lbl.dataset.attrKey;
+        if (key && t['attr_' + key]) lbl.innerText = t['attr_' + key];
+    });
+}
+function toggleTransportConfig() {
+    let inc = document.getElementById('includeTransport').checked;
+    document.getElementById('transportTierRow').style.display = inc ? 'flex' : 'none';
+}
+function toggleHotelConfig() {
+    let inc = document.getElementById('includeHotels').checked;
+    document.getElementById('hotelTierRow').style.display = inc ? 'flex' : 'none';
+}
+function toggleFoodConfig() {
+    let inc = document.getElementById('includeFood').checked;
+    document.getElementById('mealTierRow').style.display = inc ? 'flex' : 'none';
+}
+// ---- Myanmar road-network graph & shortest-path "brain" ----
+// Cities are linked by direct, commonly-used road connections (approx km, compiled
+// from typical touring routes -- verify against your ground operator's own figures).
+// Distances between non-adjacent cities are derived automatically via shortest path,
+// so adding a new city just means plugging it into its nearest neighbours.
+const cityNames = {
+    yangon: "Yangon", thanlyin: "Thanlyin", bago: "Bago", kyaikhto: "Kyaikhto / Golden Rock",
+    taungoo: "Taungoo", naypyitaw: "Naypyitaw", bagan: "Bagan", mandalay: "Mandalay",
+    sagaing: "Sagaing", paauk: "Pa Auk Monastery (Mandalay)", pyinoolwin: "Pyin Oo Lwin (Maymyo)",
+    kalaw: "Kalaw", pindaya: "Pindaya", taunggyi: "Taunggyi", inle: "Inle Lake / Nyaungshwe",
+    ngwesaung: "Ngwesaung Beach", chaungtha: "Chaungtha Beach"
+};
+// Language-aware city name lookup -- falls back to English if a translation is missing.
+function cn(key) {
+    if (!key) return key;
+    const lang = (document.getElementById('langSelector') && document.getElementById('langSelector').value) || 'en';
+    const langCities = (translations[lang] && translations[lang].cities) || {};
+    return langCities[key] || cityNames[key] || key;
+}
+// Generic language-aware translation lookup, usable outside changeLanguage()/calculateQuote().
+function trText(key) {
+    const lang = (document.getElementById('langSelector') && document.getElementById('langSelector').value) || 'en';
+    const t = translations[lang] || translations.en;
+    return t[key] || translations.en[key] || key;
+}
+// ---- Passenger / Tour Leader manifest rows ----
+function addPassengerRow() {
+    const container = document.getElementById('passengerListContainer');
+    const row = document.createElement('div');
+    row.className = 'passenger-row';
+    const nameInput = document.createElement('input');
+    nameInput.type = 'text';
+    nameInput.className = 'pax-name-input';
+    nameInput.placeholder = trText('lblPaxNamePlaceholder');
+    const passportInput = document.createElement('input');
+    passportInput.type = 'text';
+    passportInput.className = 'pax-passport-input';
+    passportInput.placeholder = trText('lblPaxPassportPlaceholder');
+    const removeBtn = document.createElement('button');
+    removeBtn.type = 'button';
+    removeBtn.className = 'btnRemovePax';
+    removeBtn.innerText = '×';
+    removeBtn.onclick = () => removePassengerRow(removeBtn);
+    row.appendChild(nameInput);
+    row.appendChild(passportInput);
+    row.appendChild(removeBtn);
+    container.appendChild(row);
+}
+function removePassengerRow(btn) {
+    const row = btn.closest('.passenger-row');
+    if (row) row.remove();
+}
+// ---- First-night Yangon hotel, mapped from the hotel tier the operator selects for Yangon.
+// Internal only -- never shown on screen, only injected into the print-only box for the
+// immigration/arrival-card declaration. Verify addresses periodically in case a property changes.
+const yangonFirstNightHotels = {
+    3: { name: "Summit Parkview Hotel (or similar 3-star)", address: "350 Ahlone Road, Dagon Township, Yangon, Myanmar" },
+    4: { name: "Zealax Hotel & Residence (or similar 4-star)", address: "No. 16, Kyimyindine Kanner Road, Ahlone Township, Yangon, Myanmar" },
+    5: { name: "PARKROYAL Yangon (or similar 5-star)", address: "33 Alan Pya Phaya Road, Dagon Township, Yangon 11191, Myanmar" }
+};
+const roadEdges = [
+    ["yangon", "bago", 80], ["yangon", "thanlyin", 20], ["yangon", "naypyitaw", 320],
+    ["yangon", "taungoo", 270], ["yangon", "ngwesaung", 190], ["yangon", "chaungtha", 180],
+    ["bago", "kyaikhto", 105], ["bago", "taungoo", 195], ["bago", "naypyitaw", 250],
+    ["taungoo", "naypyitaw", 95], ["naypyitaw", "mandalay", 305], ["naypyitaw", "bagan", 300],
+    ["naypyitaw", "kalaw", 180], ["mandalay", "bagan", 180], ["mandalay", "sagaing", 20],
+    ["mandalay", "paauk", 25], ["mandalay", "pyinoolwin", 67], ["mandalay", "kalaw", 270],
+    ["bagan", "kalaw", 260], ["kalaw", "pindaya", 45], ["kalaw", "taunggyi", 75],
+    ["kalaw", "inle", 70], ["pindaya", "taunggyi", 75], ["pindaya", "inle", 100],
+    ["taunggyi", "inle", 35], ["ngwesaung", "chaungtha", 45]
+];
+const roadGraph = {};
+Object.keys(cityNames).forEach(k => roadGraph[k] = {});
+roadEdges.forEach(([a, b, km]) => { roadGraph[a][b] = km; roadGraph[b][a] = km; });
+const _distCache = {};
+function shortestPath(from, to) {
+    if (from === to) return 0;
+    if (!_distCache[from]) {
+        const dist = {};
+        Object.keys(cityNames).forEach(k => dist[k] = Infinity);
+        dist[from] = 0;
+        const visited = new Set();
+        while (visited.size < Object.keys(cityNames).length) {
+            let u = null, best = Infinity;
+            for (const k in dist) { if (!visited.has(k) && dist[k] < best) { best = dist[k]; u = k; } }
+            if (u === null) break;
+            visited.add(u);
+            for (const v in roadGraph[u]) {
+                const alt = dist[u] + roadGraph[u][v];
+                if (alt < dist[v]) dist[v] = alt;
+            }
+        }
+        _distCache[from] = dist;
+    }
+    return _distCache[from][to];
+}
+// ---- Click-order tracking for the destination wishlist ----
+// Waypoint cities offer two mutually-exclusive checkboxes: "<city>" (on the way -- a
+// pass-through stop, never given its own overnight) and "<city>_ovn" (overnight stay --
+// treated as a full destination the guest deliberately stops at).
+let wishlistClickOrder = [];
+function baseCity(key) { return key.endsWith('_ovn') ? key.slice(0, -4) : key; }
+function onWishlistChange(cb) {
+    if (cb.checked) {
+        if (!wishlistClickOrder.includes(cb.value)) wishlistClickOrder.push(cb.value);
+        // Mutual exclusion: on-the-way vs overnight are two modes for the same city.
+        const base = baseCity(cb.value);
+        document.querySelectorAll('.wishlist-item').forEach(other => {
+            if (other !== cb && baseCity(other.value) === base && other.checked) {
+                other.checked = false;
+                wishlistClickOrder = wishlistClickOrder.filter(v => v !== other.value);
+            }
+        });
+    } else {
+        wishlistClickOrder = wishlistClickOrder.filter(v => v !== cb.value);
+    }
+    document.querySelectorAll('.wishlist-item').forEach(el => {
+        const badge = el.closest('label').querySelector('.order-badge');
+        const pos = wishlistClickOrder.indexOf(el.value);
+        badge.textContent = pos >= 0 ? String(pos + 1) : '';
+    });
+    updateHotelTierPanel();
+    updateBuddhaCollarboneVisibility();
+}
+// The relic display is only offered when Mandalay is actually part of the itinerary.
+function updateBuddhaCollarboneVisibility() {
+    const includesMandalay = wishlistClickOrder.map(baseCity).includes('mandalay');
+    const row = document.getElementById('rowBuddhaCollarbone');
+    const hint = document.getElementById('lblBuddhaCollarboneHint');
+    row.style.display = includesMandalay ? 'flex' : 'none';
+    hint.style.display = includesMandalay ? 'none' : 'block';
+    if (!includesMandalay) document.getElementById('buddhaCollarbone').checked = false;
+}
+// ---- Per-city hotel tier caps & selection panel ----
+const hotelTierCap = { yangon: 5, bagan: 5, mandalay: 5, inle: 5, naypyitaw: 5, kalaw: 4, taunggyi: 4, pyinoolwin: 4 };
+let selectedHotelTiers = { yangon: 3 };
+// Guest-requested minimum nights per destination (e.g. "2 nights in Inle"). Applied on top
+// of the auto-built itinerary: after the engine relocates there, extra free days are
+// inserted (budget permitting) to top up to the requested count.
+let desiredNights = {};
+function updateHotelTierPanel() {
+    const container = document.getElementById('hotelTierByCityContainer');
+    const _lang = document.getElementById('langSelector').value;
+    const _t = translations[_lang] || translations.en;
+    const _tt = (key) => _t[key] || translations.en[key] || key;
+    // "On the way" waypoint picks never get an overnight, so they never need a hotel --
+    // only plain non-waypoint destinations and explicit "(overnight stay)" picks do.
+    const overnightEligible = wishlistClickOrder.filter(k => !isWaypointCity(baseCity(k)) || isForcedOvernight(k));
+    const cities = [...new Set(['yangon', ...overnightEligible.map(baseCity)])];
+    // Preserve previously chosen tiers/nights; drop ones no longer relevant.
+    const nextTiers = {};
+    const nextNights = {};
+    cities.forEach(c => { nextTiers[c] = selectedHotelTiers[c] || 3; nextNights[c] = desiredNights[c] || 1; });
+    selectedHotelTiers = nextTiers;
+    desiredNights = nextNights;
+    container.innerHTML = '';
+    if (cities.length === 0) return;
+    const title = document.createElement('div');
+    title.className = 'wishlist-region-title';
+    title.id = 'lblHotelTierByCity';
+    title.innerText = _tt('lblHotelTierByCity');
+    container.appendChild(title);
+    cities.forEach(c => {
+        const cap = hotelTierCap[c] || 3;
+        const row = document.createElement('div');
+        row.className = 'hotel-tier-city-row';
+        const label = document.createElement('span');
+        label.innerText = cn(c);
+        row.appendChild(label);
+        const sel = document.createElement('select');
+        sel.id = 'hotelTierFor_' + c;
+        sel.dataset.city = c;
+        [3, 4, 5].forEach(tier => {
+            if (tier > cap) return;
+            const opt = document.createElement('option');
+            opt.value = tier;
+            opt.innerText = tier + '-Star' + (tier === 5 ? ' Luxury' : tier === 4 ? ' Superior' : ' Standard');
+            if (tier === selectedHotelTiers[c]) opt.selected = true;
+            sel.appendChild(opt);
+        });
+        sel.addEventListener('change', () => { selectedHotelTiers[c] = parseInt(sel.value); });
+        row.appendChild(sel);
+        if (c !== 'yangon') {
+            const nightsWrap = document.createElement('span');
+            nightsWrap.className = 'nights-input-wrap';
+            const nightsLbl = document.createElement('span');
+            nightsLbl.className = 'nights-input-label';
+            nightsLbl.id = 'lblNightsInputFor_' + c;
+            nightsLbl.innerText = _tt('lblNightsInput');
+            const nightsInput = document.createElement('input');
+            nightsInput.type = 'number';
+            nightsInput.min = '1';
+            nightsInput.value = String(desiredNights[c] || 1);
+            nightsInput.id = 'nightsFor_' + c;
+            nightsInput.dataset.city = c;
+            nightsInput.addEventListener('change', () => {
+                desiredNights[c] = Math.max(1, parseInt(nightsInput.value) || 1);
+                nightsInput.value = String(desiredNights[c]);
+            });
+            nightsWrap.appendChild(nightsLbl);
+            nightsWrap.appendChild(nightsInput);
+            row.appendChild(nightsWrap);
+        }
+        container.appendChild(row);
+        // Advisory notes for specific cities -- purely informational, no cost impact.
+        if (c === 'yangon') {
+            const note = document.createElement('div');
+            note.style.cssText = 'font-size: 11px; color: #999; margin: -2px 0 6px 2px;';
+            note.innerText = _tt('txtYangonFirstLastNote');
+            container.appendChild(note);
+        } else if (c === 'inle') {
+            const note = document.createElement('div');
+            note.style.cssText = 'font-size: 11px; color: #999; margin: -2px 0 6px 2px;';
+            note.innerText = _tt('txtInleLakeNote');
+            container.appendChild(note);
+        }
+    });
+}
+// ---- Myanmar road-network "brain": click-order sequencing with waypoint folding ----
+// Bago, Naypyitaw, Kalaw, Taungoo, Taunggyi, Pindaya & Pa Auk Monastery offer TWO
+// mutually-exclusive choices: "<city>" (on the way) -- a pass-through stop whose local
+// sightseeing km folds into whichever leg comes next in the guest's chosen order, and
+// is NEVER given its own overnight; and "<city>_ovn" (overnight stay) -- a deliberate
+// full stop that always consumes a relocate/overnight slot, same as any other destination.
+const waypointLocalKm = { bago: 20, naypyitaw: 50, kalaw: 30, taungoo: 25, taunggyi: 35, pindaya: 20, paauk: 15 };
+function isWaypointCity(city) { return waypointLocalKm.hasOwnProperty(city); }
+function isForcedOvernight(key) { return key.endsWith('_ovn'); }
+function tryPlaceStep(plan, ctx, base, dest, oneWay, extraKm, isFold) {
+    const totalOneWay = oneWay + extraKm;
+    const roundTripHrs = (totalOneWay * 2) / 50.0;
+    if (base === "yangon" && !ctx.usedDay1 && roundTripHrs <= ctx.day1Avail) {
+        plan.push({ slot: 'day1', type: 'daytrip', base, dest, oneWay: totalOneWay, hrs: roundTripHrs, folded: isFold });
+        ctx.usedDay1 = true; return true;
+    }
+    if (ctx.middleDaysLeft > 0 && roundTripHrs <= 8.0) {
+        plan.push({ slot: 'middle', type: 'daytrip', base, dest, oneWay: totalOneWay, hrs: roundTripHrs, folded: isFold });
+        ctx.middleDaysLeft--; return true;
+    }
+    if (ctx.middleDaysLeft > 0) {
+        const transferHrs = totalOneWay / 50.0;
+        plan.push({ slot: 'middle', type: 'relocate', from: base, dest, oneWay: totalOneWay, hrs: transferHrs, longHaul: transferHrs > 8.0, folded: isFold });
+        ctx.middleDaysLeft--; ctx.relocationHappened = true; return dest;
+    }
+    if (!ctx.relocationHappened && base === "yangon" && !ctx.usedDayN && roundTripHrs <= ctx.dayNAvail) {
+        plan.push({ slot: 'dayN', type: 'daytrip', base, dest, oneWay: totalOneWay, hrs: roundTripHrs, folded: isFold });
+        ctx.usedDayN = true; return true;
+    }
+    return false;
+}
+// "On the way" cities are pass-through stops only -- never given their own overnight.
+// Same as tryPlaceStep but with the relocate/overnight branch removed entirely.
+function tryPlaceDayTripOnly(plan, ctx, base, dest, oneWay, extraKm, isFold) {
+    const totalOneWay = oneWay + extraKm;
+    const roundTripHrs = (totalOneWay * 2) / 50.0;
+    if (base === "yangon" && !ctx.usedDay1 && roundTripHrs <= ctx.day1Avail) {
+        plan.push({ slot: 'day1', type: 'daytrip', base, dest, oneWay: totalOneWay, hrs: roundTripHrs, folded: isFold });
+        ctx.usedDay1 = true; return true;
+    }
+    if (ctx.middleDaysLeft > 0 && roundTripHrs <= 8.0) {
+        plan.push({ slot: 'middle', type: 'daytrip', base, dest, oneWay: totalOneWay, hrs: roundTripHrs, folded: isFold });
+        ctx.middleDaysLeft--; return true;
+    }
+    if (!ctx.relocationHappened && base === "yangon" && !ctx.usedDayN && roundTripHrs <= ctx.dayNAvail) {
+        plan.push({ slot: 'dayN', type: 'daytrip', base, dest, oneWay: totalOneWay, hrs: roundTripHrs, folded: isFold });
+        ctx.usedDayN = true; return true;
+    }
+    return false;
+}
+// "Overnight stay" -- guest deliberately wants a night there; only the relocate branch applies.
+function tryPlaceOvernightOnly(plan, ctx, base, dest, oneWay, extraKm, isFold) {
+    const totalOneWay = oneWay + extraKm;
+    if (ctx.middleDaysLeft > 0) {
+        const transferHrs = totalOneWay / 50.0;
+        plan.push({ slot: 'middle', type: 'relocate', from: base, dest, oneWay: totalOneWay, hrs: transferHrs, longHaul: transferHrs > 8.0, folded: isFold, forcedOvernight: true });
+        ctx.middleDaysLeft--; ctx.relocationHappened = true; return dest;
+    }
+    return false;
+}
+function buildAutoItinerary(wishlistKeys, totalDays, arrDecimal, depDecimal, day1PreUsedHours, shoppingDayEnabled, desiredNightsMap) {
+    totalDays = Math.max(2, totalDays);
+    desiredNightsMap = desiredNightsMap || {};
+    // A reserved shopping day always claims the LAST middle-day slot (day totalDays-1) and
+    // forces it to Yangon, so wishlist processing gets one fewer day to work with up front.
+    const shoppingDayReserved = !!shoppingDayEnabled && totalDays >= 3;
+    const ctx = {
+        day1Avail: Math.max(0, 18.5 - (arrDecimal + 1.25 + 0.75) - (day1PreUsedHours || 0)),
+        dayNAvail: Math.max(0, (depDecimal - 3.0) - 7.0),
+        middleDaysLeft: Math.max(0, (totalDays - 2) - (shoppingDayReserved ? 1 : 0)),
+        usedDay1: false, usedDayN: false, relocationHappened: false
+    };
+    let base = "yangon";
+    let plan = [];
+    let unplaced = [];
+    let unplacedOnTheWay = [];
+    let nightsShortfall = [];
+    let pendingWaypoints = [];
+    let pendingKm = 0;
+    // After a successful relocate to `city`, top up to the guest's requested night count
+    // (e.g. "2 nights in Inle") by inserting extra free days there, budget permitting.
+    function applyDesiredNights(city) {
+        const want = desiredNightsMap[city] > 1 ? desiredNightsMap[city] : 1;
+        let extraNeeded = want - 1;
+        while (extraNeeded > 0 && ctx.middleDaysLeft > 0) {
+            plan.push({ slot: 'middle', type: 'free', base: city, extraNightFor: city });
+            ctx.middleDaysLeft--; extraNeeded--;
+        }
+        if (extraNeeded > 0) nightsShortfall.push({ city, short: extraNeeded });
+    }
+    // "On the way" fallback when nothing follows to fold into (or the fold didn't fit):
+    // day-trip only, never an overnight -- matches the guest's explicit "on the way" choice.
+    function flushStandalone(city) {
+        const oneWay = shortestPath(base, city);
+        const localAdd = waypointLocalKm[city] || 0;
+        const result = tryPlaceDayTripOnly(plan, ctx, base, city, oneWay, localAdd, false);
+        if (result === false) { unplaced.push(city); unplacedOnTheWay.push(city); }
+        else if (typeof result === 'string') base = result;
+    }
+    for (let idx = 0; idx < wishlistKeys.length; idx++) {
+        const key = wishlistKeys[idx];
+        const hasMore = idx < wishlistKeys.length - 1;
+        const forced = isForcedOvernight(key);
+        const city = baseCity(key);
+        if (!forced && city === base && !isWaypointCity(city)) {
+            // Nothing to do -- already at this location (e.g. an explicit "Return to Yangon"
+            // pick while the group is already in Yangon). Any waypoints queued to fold into
+            // this leg have nowhere to fold into, so flush them as standalone stops instead.
+            if (pendingKm > 0) {
+                const queued = pendingWaypoints;
+                pendingWaypoints = []; pendingKm = 0;
+                queued.forEach(flushStandalone);
+            }
+            continue;
+        }
+        const deferrable = isWaypointCity(city) && !forced;
+        if (deferrable && hasMore) {
+            pendingWaypoints.push(city); pendingKm += waypointLocalKm[city]; continue;
+        }
+        if (deferrable && !hasMore) {
+            pendingWaypoints.push(city); pendingKm += waypointLocalKm[city];
+            const queued = pendingWaypoints; pendingWaypoints = []; pendingKm = 0;
+            queued.forEach(flushStandalone);
+            continue;
+        }
+        // "city" is a real stop: either a non-waypoint destination, or a waypoint city the
+        // guest explicitly asked to stay overnight in (which also carries its own local km).
+        const ownLocalKm = forced ? (waypointLocalKm[city] || 0) : 0;
+        const oneWay = shortestPath(base, city);
+        const extraKm = pendingKm + ownLocalKm;
+        const placer = forced ? tryPlaceOvernightOnly : tryPlaceStep;
+        const result = placer(plan, ctx, base, city, oneWay, extraKm, extraKm > 0);
+        if (pendingKm > 0 && result !== false) {
+            plan[plan.length - 1].waypointsFolded = [...pendingWaypoints];
+            pendingWaypoints = []; pendingKm = 0;
+        } else if (pendingKm > 0 && result === false) {
+            const queued = pendingWaypoints;
+            queued.forEach(flushStandalone);
+            const oneWay2 = shortestPath(base, city);
+            const result2 = placer(plan, ctx, base, city, oneWay2, ownLocalKm, ownLocalKm > 0);
+            if (result2 === false) unplaced.push(city); else if (typeof result2 === 'string') { base = result2; applyDesiredNights(city); }
+            pendingWaypoints = []; pendingKm = 0;
+            continue;
+        } else {
+            pendingWaypoints = []; pendingKm = 0;
+        }
+        if (result === false) unplaced.push(city);
+        else if (typeof result === 'string') { base = result; applyDesiredNights(city); }
+    }
+    if (pendingWaypoints.length) pendingWaypoints.forEach(flushStandalone);
+    for (let i = 0; i < ctx.middleDaysLeft; i++) plan.push({ slot: 'middle', type: 'free', base });
+    const spareMiddleDays = ctx.middleDaysLeft;
+    // Reserved shopping day -- always the LAST middle slot, always in Yangon, and always a fully
+    // free day (no return transfer eating into it). If touring is still out of Yangon when the
+    // spare days run out, the return transfer is placed the day BEFORE the shopping day by
+    // converting the last plain spare/filler day at the current base into that transfer leg. If
+    // there's no spare day left to convert, we fall back to a same-day "tight" return (flagged as
+    // tightReturn so the operator can see the timing is tighter than usual).
+    let shoppingDayTightReturn = false;
+    if (shoppingDayReserved) {
+        if (base !== 'yangon') {
+            const oneWay = shortestPath(base, 'yangon');
+            const transferHrs = oneWay / 50.0;
+            let convertedIdx = -1;
+            for (let i = plan.length - 1; i >= 0; i--) {
+                const e = plan[i];
+                if (e.slot === 'middle' && e.type === 'free' && e.base === base && !e.extraNightFor && !e.shoppingDay) {
+                    convertedIdx = i; break;
+                }
+            }
+            if (convertedIdx >= 0) {
+                const e = plan[convertedIdx];
+                plan[convertedIdx] = { slot: 'middle', type: 'relocate', from: base, dest: 'yangon', oneWay, hrs: transferHrs, longHaul: transferHrs > 8.0, preShoppingReturn: true };
+                plan.push({ slot: 'middle', type: 'free', base: 'yangon', shoppingDay: true });
+            } else {
+                plan.push({ slot: 'middle', type: 'relocate', from: base, dest: 'yangon', oneWay, hrs: transferHrs, longHaul: transferHrs > 8.0, shoppingDay: true, tightReturn: true });
+                shoppingDayTightReturn = true;
+            }
+            base = 'yangon';
+        } else {
+            plan.push({ slot: 'middle', type: 'free', base: 'yangon', shoppingDay: true });
+        }
+    }
+    const day1Entry = plan.find(p => p.slot === 'day1');
+    const dayNEntry = plan.find(p => p.slot === 'dayN');
+    const middleEntries = plan.filter(p => p.slot === 'middle');
+    middleEntries.forEach((e, idx) => { e.dayNum = 2 + idx; });
+    if (day1Entry) day1Entry.dayNum = 1;
+    if (dayNEntry) dayNEntry.dayNum = totalDays;
+    const baseAfterDay = { 1: 'yangon' };
+    let runningBase = 'yangon';
+    for (let d = 2; d <= totalDays - 1; d++) {
+        const entry = middleEntries.find(e => e.dayNum === d);
+        if (entry && entry.type === 'relocate') runningBase = entry.dest;
+        baseAfterDay[d] = runningBase;
+    }
+    const nightsPerLocation = {};
+    for (let d = 1; d <= totalDays - 1; d++) {
+        nightsPerLocation[baseAfterDay[d]] = (nightsPerLocation[baseAfterDay[d]] || 0) + 1;
+    }
+    return { plan, unplaced, unplacedOnTheWay, finalBase: base, spareMiddleDays, day1Avail: ctx.day1Avail, dayNAvail: ctx.dayNAvail, nightsPerLocation, totalDays, shoppingDayReserved, nightsShortfall, shoppingDayTightReturn };
+}
+// Rough efficiency check: compares the guest's click-order total km against a quick
+// nearest-neighbour estimate, purely to flag (not to silently reorder) a zig-zaggy route.
+function estimateNearestNeighborKm(wishlistKeys) {
+    let base = 'yangon', total = 0;
+    let remaining = [...new Set(wishlistKeys.map(baseCity))];
+    while (remaining.length) {
+        remaining.sort((a, b) => shortestPath(base, a) - shortestPath(base, b));
+        const next = remaining.shift();
+        total += shortestPath(base, next);
+        base = next;
+    }
+    total += shortestPath(base, 'yangon');
+    return total;
+}
+function updateTotals() {
+    let males = parseInt(document.getElementById('males').value) || 0;
+    let females = parseInt(document.getElementById('females').value) || 0;
+    let c6_11 = parseInt(document.getElementById('child6_11').value) || 0;
+    let c12 = parseInt(document.getElementById('child12_up').value) || 0;
+
+    let totalPhysicalPax = males + females + c6_11 + c12;
+    let totalFullUnits = males + females + c12 + (c6_11 * 0.5);
+    document.getElementById('paxDisplay').value = `${totalPhysicalPax} Total Pax (${totalFullUnits} Billing Equivalent Units)`;
+    let transportSelect = document.getElementById('transportType');
+    if (totalPhysicalPax >= 1 && totalPhysicalPax <= 3) {
+        transportSelect.value = "car";
+    } else if (totalPhysicalPax >= 4 && totalPhysicalPax <= 6) {
+        transportSelect.value = "van";
+    } else if (totalPhysicalPax >= 7 && totalPhysicalPax <= 20) {
+        transportSelect.value = "bus20";
+    } else if (totalPhysicalPax > 20 && totalPhysicalPax <= 32) {
+        transportSelect.value = "coach32";
+    } else if (totalPhysicalPax > 32 && totalPhysicalPax <= 42) {
+        transportSelect.value = "coach42";
+    } else {
+        transportSelect.value = "coach49";
+    }
+}
+// Converts a decimal hour value (may be negative or >=24) into an HH:MM string,
+// with a day-offset suffix when it spills into the previous/next day.
+function decToTimeStr(dec) {
+    let dayOffset = Math.floor(dec / 24);
+    let d = dec - dayOffset * 24;
+    let h = Math.floor(d);
+    let m = Math.round((d - h) * 60);
+    if (m === 60) { m = 0; h += 1; if (h === 24) { h = 0; dayOffset += 1; } }
+    let str = String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
+    if (dayOffset > 0) str += ` (+${dayOffset}d)`;
+    else if (dayOffset < 0) str += ` (${dayOffset}d)`;
+    return str;
+}
+function autoCalculateDaysAndItinerary() {
+    let arrStr = document.getElementById('arrDateTime').value;
+    let depStr = document.getElementById('depDateTime').value;
+    if (!arrStr || !depStr) {
+        document.getElementById('computedDays').value = "Please select arrival and departure times";
+        document.getElementById('computedNights').value = "";
+        return;
+    }
+    let arrDate = new Date(arrStr);
+    let depDate = new Date(depStr);
+    let diffMs = depDate - arrDate;
+    if (diffMs <= 0) {
+        alert("Departure time must be after arrival time.");
+        return;
+    }
+    let diffDays = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
+    let totalDays = Math.max(2, diffDays);
+    let totalNights = totalDays - 1;
+    document.getElementById('computedDays').value = totalDays + " Days";
+    document.getElementById('computedNights').value = totalNights + " Nights";
+}
+updateTotals();
+window.onload = function() {
+    let now = new Date();
+    let arr = new Date(now.getTime() + 86400000);
+    let dep = new Date(arr.getTime() + (5 * 86400000));
+    document.getElementById('arrDateTime').value = arr.toISOString().slice(0,16);
+    document.getElementById('depDateTime').value = dep.toISOString().slice(0,16);
+    autoCalculateDaysAndItinerary();
+    updateHotelTierPanel();
+    updateBuddhaCollarboneVisibility();
+};
+// Renders the read-only, auto-built day-by-day itinerary cards after Calculate is pressed.
+function renderAutoItinerary(result, t, tt) {
+    const container = document.getElementById('autoItineraryContainer');
+    container.innerHTML = "";
+    const totalDays = result.totalDays;
+    const rows = [];
+    const day1 = result.plan.find(p => p.slot === 'day1');
+    const dayN = result.plan.find(p => p.slot === 'dayN');
+    const middles = result.plan.filter(p => p.slot === 'middle').sort((a, b) => a.dayNum - b.dayNum);
+    for (let d = 1; d <= totalDays; d++) {
+        if (d === 1) rows.push({ d, entry: day1, fixedLabel: cn('yangon') + ' (Arrival Base)' });
+        else if (d === totalDays) rows.push({ d, entry: dayN, fixedLabel: cn('yangon') + ' (Departure Base)' });
+        else rows.push({ d, entry: middles.find(m => m.dayNum === d) });
+    }
+    rows.forEach(row => {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'day-container';
+        const header = document.createElement('div');
+        header.className = 'day-header';
+        const label = document.createElement('span');
+        label.innerText = `Day ${row.d}:`;
+        header.appendChild(label);
+        const desc = document.createElement('div');
+        if (!row.entry) {
+            desc.innerText = row.fixedLabel || (tt('txtFreeDayPrefix') + ' ' + cn('yangon'));
+        } else if (row.entry.type === 'daytrip') {
+            desc.innerText = `${tt('txtDayTripPrefix')} ${cn(row.entry.base)} ${tt('txtDayTripTo')} ${cn(row.entry.dest)} (~${row.entry.oneWay} km one-way, ~${row.entry.hrs.toFixed(1)} hrs round trip)`;
+        } else if (row.entry.type === 'relocate') {
+            desc.innerText = `${tt('txtRelocatePrefix')} ${cn(row.entry.from)} ${tt('txtRelocateTo')} ${cn(row.entry.dest)} (~${row.entry.oneWay} km, ~${row.entry.hrs.toFixed(1)} hrs)`;
+        } else if (row.entry.shoppingDay) {
+            desc.innerText = `${tt('txtShoppingDay')} (${cn('yangon')})`;
+        } else {
+            desc.innerText = `${tt('txtFreeDayPrefix')} ${cn(row.entry.base)}`;
+        }
+        header.appendChild(desc);
+        wrapper.appendChild(header);
+        if (row.entry && row.entry.waypointsFolded && row.entry.waypointsFolded.length) {
+            const fold = document.createElement('div');
+            fold.className = 'transit-info';
+            fold.innerText = `+ ${tt('txtWaypointFolded')}: ${row.entry.waypointsFolded.map(k => cn(k)).join(', ')}`;
+            wrapper.appendChild(fold);
+        }
+        if (row.entry && row.entry.type === 'relocate' && row.entry.longHaul) {
+            const warn = document.createElement('div');
+            warn.className = 'transit-info';
+            warn.innerText = `⚠️ ${tt('txtLongHaulWarn')}`;
+            wrapper.appendChild(warn);
+        }
+        if (row.entry && row.entry.shoppingDay) {
+            const shop = document.createElement('div');
+            shop.className = 'transit-info';
+            shop.innerText = `🛍️ ${tt('txtShoppingDayNote')}`;
+            wrapper.appendChild(shop);
+        }
+        if (row.entry && row.entry.preShoppingReturn) {
+            const pre = document.createElement('div');
+            pre.className = 'transit-info';
+            pre.innerText = `🛍️ ${tt('txtPreShoppingReturn')}`;
+            wrapper.appendChild(pre);
+        }
+        if (row.entry && row.entry.extraNightFor) {
+            const extraN = document.createElement('div');
+            extraN.className = 'transit-info';
+            extraN.innerText = `🌙 ${tt('txtRequestedNightNote')}`;
+            wrapper.appendChild(extraN);
+        }
+        container.appendChild(wrapper);
+    });
+}
+function calculateQuote() {
+    let arrStr = document.getElementById('arrDateTime').value;
+    let depStr = document.getElementById('depDateTime').value;
+    if (!arrStr || !depStr) {
+        alert("Please select flight arrival and departure dates and times.");
+        return;
+    }
+    let arrDate = new Date(arrStr);
+    let depDate = new Date(depStr);
+    let totalDays = parseInt(document.getElementById('computedDays').value) || 5;
+    let totalNights = totalDays - 1;
+    let males = parseInt(document.getElementById('males').value) || 0;
+    let females = parseInt(document.getElementById('females').value) || 0;
+    let c6_11 = parseInt(document.getElementById('child6_11').value) || 0;
+    let c12 = parseInt(document.getElementById('child12_up').value) || 0;
+
+    let totalPhysicalPax = males + females + c6_11 + c12;
+    let billingUnits = males + females + c12 + (c6_11 * 0.5);
+    let bedRequiringPax = males + females + c12;
+
+    let currentLang = document.getElementById('langSelector').value;
+    let t = translations[currentLang] || translations['en'];
+    let tt = (key) => t[key] || translations.en[key] || key;
+
+    let arrDecimal = arrDate.getHours() + arrDate.getMinutes() / 60;
+    let depDecimal = depDate.getHours() + depDate.getMinutes() / 60;
+
+    let wishlist = [...wishlistClickOrder]; // guest's own click order, not DOM/checkbox order
+    let attractionChecks = document.querySelectorAll('.day1-attraction:checked');
+    let day1AttractionHours = 0;
+    let selectedAttractionsText = "";
+    attractionChecks.forEach(cb => {
+        let hrs = parseFloat(cb.dataset.time) || 0;
+        day1AttractionHours += hrs;
+        let key = cb.dataset.key;
+        selectedAttractionsText += `  - ${t['attr_' + key] || key}\n`;
+    });
+
+    let shoppingDayRequested = document.getElementById('shoppingDayReserve').checked;
+    let autoResult = buildAutoItinerary(wishlist, totalDays, arrDecimal, depDecimal, day1AttractionHours, shoppingDayRequested, desiredNights);
+    let nightsPerLocation = { yangon: 0, bago: 0, kyaikhto: 0, naypyitaw: 0, taungoo: 0, thanlyin: 0, bagan: 0, mandalay: 0, sagaing: 0, paauk: 0, pyinoolwin: 0, kalaw: 0, pindaya: 0, taunggyi: 0, inle: 0, ngwesaung: 0, chaungtha: 0 };
+    Object.keys(autoResult.nightsPerLocation).forEach(k => nightsPerLocation[k] = autoResult.nightsPerLocation[k]);
+
+    // Local site transport surcharge (~$5/person) for Pindaya, Inle & Kyaikhto -- charged once per
+    // person for each of these locations that actually appears anywhere in the built itinerary
+    // (day-trip, waypoint fold, or overnight relocation).
+    const localTransportCities = ['pindaya', 'inle', 'kyaikhto'];
+    let visitedLocalCities = new Set();
+    autoResult.plan.forEach(p => {
+        if (p.base && localTransportCities.includes(p.base)) visitedLocalCities.add(p.base);
+        if (p.dest && localTransportCities.includes(p.dest)) visitedLocalCities.add(p.dest);
+        if (p.from && localTransportCities.includes(p.from)) visitedLocalCities.add(p.from);
+        if (p.waypointsFolded) p.waypointsFolded.forEach(w => { if (localTransportCities.includes(w)) visitedLocalCities.add(w); });
+    });
+
+    // ---- Route distance & feasibility flags, driven by the auto-built plan ----
+    let totalKm = 0;
+    let flags = [];
+    autoResult.plan.forEach(p => {
+        if (p.type === 'daytrip') totalKm += p.oneWay * 2;
+        else if (p.type === 'relocate') {
+            totalKm += p.oneWay;
+            if (p.longHaul) flags.push(`${tt('txtLongHaulWarn')} (${cn(p.from)} → ${cn(p.dest)}, ~${p.oneWay} km, ~${p.hrs.toFixed(1)} hrs)`);
+        } else totalKm += 15; // nominal local movement on a free/rest day
+    });
+    let finalReturnKm = shortestPath(autoResult.finalBase, 'yangon');
+    totalKm += finalReturnKm;
+    if (autoResult.unplaced.length > 0) {
+        flags.push(`${tt('txtUnplacedWarn')} ${autoResult.unplaced.map(k => cn(k)).join(', ')}. ${tt('txtUnplacedSuggest')}`);
+        if (autoResult.unplacedOnTheWay && autoResult.unplacedOnTheWay.length > 0) {
+            flags.push(`${tt('txtOnTheWaySuggest')} ${autoResult.unplacedOnTheWay.map(k => cn(k)).join(', ')}.`);
+        }
+    }
+    if (autoResult.spareMiddleDays > 0) {
+        flags.push(`${tt('txtSpareDaysInfo').replace('{n}', autoResult.spareMiddleDays).replace('{base}', cn(autoResult.finalBase))}`);
+    }
+    if (wishlist.length >= 2) {
+        let nnKm = estimateNearestNeighborKm(wishlist);
+        if (totalKm > nnKm * 1.3 && (totalKm - nnKm) > 100) {
+            flags.push(`${tt('txtZigZagWarn')} (~${totalKm.toFixed(0)} km your order vs. ~${nnKm.toFixed(0)} km for a more direct sequence).`);
+        }
+    }
+    if (nightsPerLocation.kyaikhto > 0) {
+        flags.push(tt('txtKyaikhtoWarn'));
+    }
+    if (!document.getElementById('includeGuide').checked) {
+        flags.push(tt('txtGuideLawNote'));
+    }
+    if (shoppingDayRequested && !autoResult.shoppingDayReserved) {
+        flags.push(tt('txtShoppingDayTooFewDays'));
+    }
+    if (autoResult.shoppingDayTightReturn) {
+        flags.push(tt('txtShoppingDayTightReturn'));
+    }
+    if (autoResult.nightsShortfall && autoResult.nightsShortfall.length > 0) {
+        autoResult.nightsShortfall.forEach(s => {
+            flags.push(`${tt('txtNightsShortfall').replace('{city}', cn(s.city)).replace('{n}', s.short)}`);
+        });
+    }
+    let feasibilityHtml = "";
+    if (flags.length > 0) {
+        feasibilityHtml = `<div class="warning-box"><strong>⚠️ Operational Notices & Route Flags:</strong><ul>` + flags.map(f => `<li>${f}</li>`).join('') + `</ul></div>`;
+    } else {
+        feasibilityHtml = `<div class="success-box"><strong>✅ Route & Flight Feasible:</strong> Your wishlist fits within driving limits and allows safe return to Yangon for departure.</div>`;
+    }
+    renderAutoItinerary(autoResult, t, tt);
+
+    // Modular inclusions check
+    let includeTransport = document.getElementById('includeTransport').checked;
+    let includeHotels = document.getElementById('includeHotels').checked;
+    let includeFood = document.getElementById('includeFood').checked;
+    let totalTransportCost = 0;
+    const transportTypeNames = { car: 'Car', van: 'Van', bus20: 'Standard Coach, 20 Pax', coach32: 'Coach, 32 Pax', coach42: 'Coach, 42 Pax', coach49: 'Coach, 49 Pax' };
+    let transportTypeLabel = '';
+    if (includeTransport) {
+        let transportType = document.getElementById('transportType').value;
+        transportTypeLabel = transportTypeNames[transportType] || transportType;
+        let baseRateUSD = 100; // Car daily rate
+        if (transportType === 'car') {
+            baseRateUSD = 100;
+        } else if (transportType === 'van') {
+            baseRateUSD = 160;
+        } else {
+            let baseCoachRateUSD = 150;
+            let extraCoachSurchargeMMK = 0;
+            if (transportType === 'coach32') extraCoachSurchargeMMK = 200000;
+            if (transportType === 'coach42') extraCoachSurchargeMMK = 250000;
+            if (transportType === 'coach49') extraCoachSurchargeMMK = 300000;
+            baseRateUSD = baseCoachRateUSD + (extraCoachSurchargeMMK / 2800.0);
+        }
+        totalTransportCost = baseRateUSD * totalDays;
+        document.getElementById('rowBdTrans').style.display = 'flex';
+    } else {
+        document.getElementById('rowBdTrans').style.display = 'none';
+    }
+    let totalHotelCost = 0;
+    if (includeHotels) {
+        let singleRooms = Math.max(0, Math.min(bedRequiringPax, parseInt(document.getElementById('singleRooms').value) || 0));
+        let sharingPax = bedRequiringPax - singleRooms;
+        let sharingRoomsNeeded = Math.ceil(sharingPax / 3.0);
+        const smallTownCap3 = ['kyaikhto', 'pindaya', 'taungoo', 'thanlyin', 'sagaing', 'paauk'];
+        const midTownCap4 = ['kalaw', 'pyinoolwin', 'taunggyi'];
+        function rateFor(loc, tierForLoc) {
+            if (loc === 'yangon') return (tierForLoc === 5) ? 55 : (tierForLoc === 4) ? 45 : 35;
+            if (loc === 'ngwesaung' || loc === 'chaungtha') return (tierForLoc === 5) ? 80 : (tierForLoc === 4) ? 65 : 50;
+            return (tierForLoc === 5) ? 75 : (tierForLoc === 4) ? 60 : 45;
+        }
+        for (let loc in nightsPerLocation) {
+            if (nightsPerLocation[loc] > 0) {
+                let hotelTier = selectedHotelTiers[loc] || 3;
+                let tierForLoc = hotelTier;
+                if (smallTownCap3.includes(loc) && tierForLoc > 3) tierForLoc = 3;
+                else if (midTownCap4.includes(loc) && tierForLoc > 4) tierForLoc = 4;
+                let rate = rateFor(loc, tierForLoc);
+                // Shared/triple rooms at the standard rate, plus one +30%-supplement room per single-room guest.
+                totalHotelCost += rate * sharingRoomsNeeded * nightsPerLocation[loc];
+                totalHotelCost += (rate * 1.30) * singleRooms * nightsPerLocation[loc];
+            }
+        }
+        document.getElementById('rowBdHotel').style.display = 'flex';
+    } else {
+        document.getElementById('rowBdHotel').style.display = 'none';
+    }
+    let totalMealCost = 0;
+    if (includeFood) {
+        let mealsPerDay = parseInt(document.getElementById('mealsPerDay').value) || 3;
+        // Breakfast is already covered by the hotel rate, so it's never charged as a meal here.
+        let chargeableMealsPerDay = Math.max(0, mealsPerDay - 1);
+        totalMealCost = 5.0 * chargeableMealsPerDay * totalDays * billingUnits;
+        document.getElementById('rowBdMeals').style.display = 'flex';
+    } else {
+        document.getElementById('rowBdMeals').style.display = 'none';
+    }
+    let freePax = Math.floor(totalPhysicalPax / 12);
+    let insuranceCost = 3.0 * totalPhysicalPax;
+    let includeGuide = document.getElementById('includeGuide').checked;
+    let totalGuideCost = includeGuide ? (45.0 * totalDays) : 0;
+    document.getElementById('rowBdGuide').style.display = includeGuide ? 'flex' : 'none';
+    let includeEntrance = document.getElementById('includeEntrance').checked;
+    let totalAttractions = includeEntrance ? (40.0 * billingUnits) : 0;
+    document.getElementById('rowBdAttr').style.display = includeEntrance ? 'flex' : 'none';
+    let totalLocalTransport = 5.0 * billingUnits * visitedLocalCities.size;
+    document.getElementById('rowBdLocal').style.display = totalLocalTransport > 0 ? 'flex' : 'none';
+    // Wheelchair assistance is a free logistics/coordination flag, not a cost.
+    let specialPoojaCost = document.getElementById('specialPooja').checked ? (2.0 * totalPhysicalPax) : 0;
+    let meditationCost = document.getElementById('meditationCenter').checked ? (15.0 * totalPhysicalPax) : 0;
+    let pirikaraSets = Math.max(0, parseInt(document.getElementById('pirikaraSets').value) || 0);
+    let pirikaraCost = 40.0 * pirikaraSets;
+    let templePoojaCost = document.getElementById('templePoojaEvent').checked ? 3000.0 : 0;
+    let totalAddons = specialPoojaCost + meditationCost + pirikaraCost + templePoojaCost;
+    let totalInsuranceAndPermits = insuranceCost;
+    let costTotal = totalTransportCost + totalHotelCost + totalMealCost + totalGuideCost + totalAttractions + totalLocalTransport + totalInsuranceAndPermits + totalAddons;
+    // Tiered profit margin: 20% of cost up to $10,000 cost; between $10,000 and $13,333.33
+    // cost the margin slides down so profit stays pinned at exactly $2,000; above that the
+    // margin floors at 15% (profit then grows past $2,000 again).
+    let marginPercent = 0.20;
+    if (costTotal > 10000 && costTotal <= 13333.34) {
+        marginPercent = 2000 / costTotal;
+    } else if (costTotal > 13333.34) {
+        marginPercent = 0.15;
+    }
+    let finalTotal = costTotal * (1 + marginPercent);
+    // The free-of-charge pax (11+1 rule) still cost money to run -- their share of the final
+    // total is redistributed across the paying travelers, so we divide by paying units, not
+    // the full headcount. Free slots are treated as one full adult unit each.
+    let payingUnits = Math.max(billingUnits - freePax, 0);
+    let perPerson = payingUnits > 0 ? (finalTotal / payingUnits) : 0;
+    if (freePax > 0) {
+        feasibilityHtml += `<div class="success-box" style="margin-top:10px;"><strong>ℹ️</strong> ${tt('txtFreePaxRedistNote').replace('{n}', freePax).replace('{paying}', payingUnits % 1 === 0 ? payingUnits : payingUnits.toFixed(1))}</div>`;
+    }
+    document.getElementById('resPaxBreakdown').innerText = `${totalPhysicalPax} Total (${males} M, ${females} F, ${c6_11} Child 6-11, ${c12} Child 12+)`;
+    document.getElementById('resFreePax').innerText = freePax;
+    document.getElementById('resDuration').innerText = `${totalDays} Days / ${totalNights} Nights`;
+    document.getElementById('resRouteInfo').innerText = `~${totalKm.toFixed(0)} km total (City sightseeing vs inter-city transfer applied)`;
+
+    document.getElementById('resTotal').innerText = "$" + finalTotal.toFixed(2);
+    document.getElementById('resPerPerson').innerText = "$" + perPerson.toFixed(2) + " (per full adult equivalent unit)";
+    // Line items are shown inclusive of the same margin so the breakdown sums to the total.
+    let mk = (v) => "$" + (v * (1 + marginPercent)).toFixed(2);
+    document.getElementById('bdTransport').innerText = mk(totalTransportCost) + (transportTypeLabel ? ` (${transportTypeLabel})` : '');
+    document.getElementById('bdHotel').innerText = mk(totalHotelCost);
+    document.getElementById('bdMeals').innerText = mk(totalMealCost);
+    document.getElementById('bdGuide').innerText = mk(totalGuideCost);
+    document.getElementById('bdAttractions').innerText = mk(totalAttractions);
+    document.getElementById('bdLocal').innerText = mk(totalLocalTransport);
+    document.getElementById('bdInsurance').innerText = mk(totalInsuranceAndPermits);
+    document.getElementById('bdAddons').innerText = mk(totalAddons);
+    document.getElementById('feasibilityAlert').innerHTML = feasibilityHtml;
+
+    // ---- Passenger / Tour Leader manifest (from the names entered at the top of the form) ----
+    let paxList = [];
+    document.querySelectorAll('.passenger-row').forEach(row => {
+        let nm = row.querySelector('.pax-name-input') ? row.querySelector('.pax-name-input').value.trim() : '';
+        let pp = row.querySelector('.pax-passport-input') ? row.querySelector('.pax-passport-input').value.trim() : '';
+        if (nm || pp) paxList.push({ name: nm, passport: pp });
+    });
+    if (paxList.length > 0) {
+        let manifestText = paxList.map((p, i) => {
+            let nmText = p.name || tt('txtNameNotProvided');
+            let ppText = p.passport ? ` — ${tt('lblPassportNo')}: ${p.passport}` : '';
+            return `${i + 1}. ${nmText}${ppText}`;
+        }).join('\n');
+        document.getElementById('passengerManifestOutput').textContent = manifestText;
+        document.getElementById('passengerManifestSection').style.display = 'block';
+    } else {
+        document.getElementById('passengerManifestSection').style.display = 'none';
+    }
+
+    // ---- First-night Yangon hotel (internal tier -> real property mapping, print-only) ----
+    let ynTier = selectedHotelTiers.yangon || 3;
+    let firstNightHotel = yangonFirstNightHotels[ynTier] || yangonFirstNightHotels[3];
+    document.getElementById('firstNightHotelOutput').innerHTML = `<strong>${firstNightHotel.name}</strong><br>${firstNightHotel.address}`;
+
+    // ---- SMART DAY 1 & DEPARTURE TIMELINE (driven by the auto-built itinerary) ----
+    let day1Entry = autoResult.plan.find(p => p.slot === 'day1');
+    let dayNEntry = autoResult.plan.find(p => p.slot === 'dayN');
+    let hotelCheckinDecimal = arrDecimal + 1.25;   // ~45 min transfer + check-in
+    let activityStartDecimal = hotelCheckinDecimal + 0.75; // rest / lunch buffer
+    let day1ActivityHours = day1AttractionHours + (day1Entry ? day1Entry.hrs : 0);
+    let activityEndDecimal = activityStartDecimal + day1ActivityHours;
+    let day1Feasible = activityEndDecimal <= 18.5; // 6:30 PM safe daylight cutoff
+    let day1TripText = day1Entry ? `  - ${tt('txtDayTripPrefix')} ${cn('yangon')} ${tt('txtDayTripTo')} ${cn(day1Entry.dest)} (~${day1Entry.hrs.toFixed(1)} hrs)\n` : '';
+
+    // Final day: departure feasibility, using the auto-built itinerary's actual final base
+    let distBackToYangon = shortestPath(autoResult.finalBase, 'yangon');
+    let transitHoursBack = distBackToYangon / 50.0;
+    let airportBufferHours = 3.0; // international check-in / security buffer
+    let recommendedPickupDecimal = depDecimal - airportBufferHours - transitHoursBack;
+    let departureFeasible = recommendedPickupDecimal >= 6.0; // avoid pre-dawn pickups
+    let dayNTripText = dayNEntry ? `  - ${tt('txtDayTripPrefix')} ${cn('yangon')} ${tt('txtDayTripTo')} ${cn(dayNEntry.dest)} (~${dayNEntry.hrs.toFixed(1)} hrs) before heading to the airport\n` : '';
+
+    let smartOut = `=== ${t.smartHeaderMain} ===\n\n`;
+    smartOut += `--- ${t.smartDay1Header} ---\n`;
+    smartOut += `• ${decToTimeStr(arrDecimal)} - ${t.txtLanding}\n`;
+    smartOut += `• ${t.txtTransferCheckin} ${decToTimeStr(hotelCheckinDecimal)}\n`;
+    smartOut += `• ${t.txtSelectedStops}\n${selectedAttractionsText}${day1TripText}${(!selectedAttractionsText && !day1TripText) ? '  ' + t.txtNoStops + '\n' : ''}`;
+    smartOut += `• ${t.txtActivitiesEnd} ${decToTimeStr(activityEndDecimal)}\n`;
+    smartOut += (day1Feasible ? `✅ ${t.txtDaylightOk}` : `⚠️ ${t.txtDaylightWarn}`) + `\n`;
+    smartOut += `\n--- ${t.smartFinalHeader} ---\n`;
+    smartOut += `• ${t.txtLastTouringStop} ${cn(autoResult.finalBase)}\n`;
+    if (dayNTripText) smartOut += dayNTripText;
+    smartOut += `• ${t.txtReturnFlight} ${decToTimeStr(depDecimal)}\n`;
+    smartOut += `• ${t.txtTransitBack} ~${transitHoursBack.toFixed(1)} hrs (~${distBackToYangon} km)\n`;
+    smartOut += `• ${t.txtRecommendedPickup} ${decToTimeStr(recommendedPickupDecimal)}\n`;
+    smartOut += (departureFeasible ? `✅ ${t.txtDepartureOk}` : `⚠️ ${t.txtDepartureTight}`);
+
+    document.getElementById('smartTimelineOutput').textContent = smartOut;
+    document.getElementById('smartTimelineSection').style.display = 'block';
+
+    document.getElementById('resultContainer').style.display = 'block';
+}
+</script>
+</body>
+</html>
